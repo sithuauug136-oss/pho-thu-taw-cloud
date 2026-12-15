@@ -262,6 +262,14 @@ class H(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+        if self.path.startswith("/api/config"):
+            cfg_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json")
+            try:
+                with open(cfg_path, encoding="utf-8") as f:
+                    cfg = json.load(f)
+            except Exception:
+                cfg = {}
+            _send_json(self, 200, cfg); return
         if self.path.startswith("/api/me"):
             uname = _auth_username(self)
             if not uname:
