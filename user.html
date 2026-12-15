@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#E11D2E"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<title>Pho Thu Taw</title>
+<style>
+:root{--red:#E11D2E;--red-d:#B80F22;--glass:rgba(255,255,255,.82);--ink:#101828;--mut:#667085;--line:rgba(16,24,40,.08);--green:#12B76A;--orange:#F79009;--amber:#FDB022;--bg:#F2F3F7;--card:#fff;--r:20px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Noto Sans Myanmar",system-ui,sans-serif;background-color:var(--bg);color:var(--ink);font-size:15px;background-image:none}
+button{font:inherit;cursor:pointer}input,select{font:inherit}
+.top{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,#E11D2E,#C8102E);color:#fff;padding:8px 12px 10px;box-shadow:0 8px 30px rgba(225,29,46,.35);backdrop-filter:blur(20px)}
+.toprow{max-width:720px;margin:auto;display:flex;align-items:center;gap:10px}
+.iconBtn{width:36px;height:36px;border-radius:13px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.16);color:#fff;font-size:18px;display:grid;place-items:center;flex:none}
+.logo{width:46px;height:46px;border-radius:50%;border:2.5px solid #fff;object-fit:cover;background:#fff;flex:none}
+.brand h1{margin:0;font-size:20px;letter-spacing:.2px;line-height:1.05}
+.brandBelow{max-width:720px;margin:12px auto 0;display:flex;align-items:center;gap:12px}
+.logoBig{width:36px;height:36px;border-radius:50%;border:2.5px solid #fff;object-fit:cover;background:#fff;flex:none}
+.brandStack{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brandStack h1{margin:0;font-size:16px;white-space:nowrap;line-height:1.1}
+.brandStack .tag{font-size:11px;font-weight:700;color:#FFE1E4;white-space:nowrap;margin-top:2px}
+.brandLine h1{margin:0;font-size:20px;white-space:nowrap}
+.brandLine .tag{font-size:13px;font-weight:700;color:#FFE1E4;white-space:nowrap}
+.brand .tag{font-size:12.5px;font-weight:700;color:#FFE1E4;margin-top:2px}
+.livepill{margin-left:auto;font-size:11px;font-weight:800;background:#fff;color:var(--red);padding:6px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+body.login-mode .top{display:none}
+.wrap{max-width:720px;margin:auto;padding:14px 12px 130px}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 32px rgba(16,24,40,.08)}
+.card{background:rgba(255,255,255,.88);backdrop-filter:blur(3px);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:0 4px 18px rgba(16,24,40,.05)}
+.balance{border-radius:20px;padding:12px 16px;background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,247,247,.84));border:1.5px solid #FEE4E2;box-shadow:0 12px 28px rgba(225,29,46,.10)}
+.balTop{display:flex;justify-content:flex-start;align-items:center;gap:8px}
+.balRefreshRow{display:flex;justify-content:flex-end;margin-bottom:2px}
+.balRefreshBtn{width:34px;height:34px;border-radius:50%;border:1.5px solid #FECDCA;background:#fff;color:#E11D2E;font-size:18px;font-weight:900;display:grid;place-items:center;box-shadow:0 4px 12px rgba(225,29,46,.14)}
+.balRefreshBtn:active{transform:rotate(180deg) scale(.94)}
+.balGrid{display:flex;justify-content:flex-start;margin-top:0;text-align:left}
+.balGrid>div{padding:0 6px;min-width:0}
+.balGrid>div+div{border-left:1px solid var(--line)}
+.balGrid b{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;display:block;line-height:1.2}
+.balGrid span{display:block;color:var(--mut);font-size:11.5px;margin-top:4px;line-height:1.35;min-height:30px}
+
+/* Bagan landscape photo backdrop — login (full-bleed faint) + top header band (inside).
+   Image: bagan1.jpg (Wikimedia Commons, Bagan sunset). Match list stays clean. */
+.loginWrap{background:linear-gradient(rgba(255,241,242,.02),rgba(254,243,199,.06)),url('bagan1.jpg') center 55%/cover no-repeat}
+body{background-image:linear-gradient(rgba(242,243,247,.48),rgba(242,243,247,.54)),url('bagan1.jpg');background-attachment:fixed;background-position:center top;background-size:cover;background-repeat:no-repeat}
+/* inner header stays solid red gradient (no photo) */
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:#ECFDF3;color:#027A48}
+.pill.amber{background:#FFFAEB;color:#B54708}.pill.red{background:#FEF3F2;color:#B42318}.pill.gray{background:#EAECF0;color:#344054}
+.menuGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.marqueeBar{overflow:hidden;white-space:nowrap;background:linear-gradient(180deg,#E11D2E,#C8102E);color:#FFF7ED;border:1.5px solid #FECDC2;border-radius:12px;padding:9px 0;margin-top:12px;box-shadow:0 8px 20px rgba(225,29,46,.22)}
+.marqueeTrack{display:inline-block;padding-left:100%;animation:marqueeScroll 22s linear infinite;font-size:13px;font-weight:700}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+.tile{background:rgba(255,255,255,.88);backdrop-filter:blur(3px);border:1px solid var(--line);border-radius:22px;padding:16px 10px 14px;text-align:center;font-weight:800;font-size:16px;box-shadow:0 4px 18px rgba(16,24,40,.05);transition:transform .12s}
+.tile:active{transform:scale(.97)}
+.tile .ic{font-size:28px;display:block;margin-bottom:6px}
+.tile small{display:block;color:var(--mut);font-weight:500;font-size:11.5px;margin-top:2px;line-height:1.35}
+.tile.active{border-color:#FECDC2;background:#FFF4F2;color:var(--red)}
+.muted{color:var(--mut);font-size:13px;line-height:1.55}
+.btnRed{background:linear-gradient(180deg,#F04438,#D92D20);color:#fff;border:0;border-radius:18px;padding:14px 18px;font-weight:900;box-shadow:0 12px 26px rgba(225,29,46,.32),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn2{background:#fff;color:var(--red);border:1px solid #FECDCA;border-radius:14px;padding:10px 14px;font-weight:800}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:15px}
+label{font-size:13px;font-weight:700;display:block;margin:12px 0 6px}
+.hidden{display:none!important}
+.notice{background:#FFFAEB;border:1px solid #FEDF89;color:#93370D;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.5}
+.success{background:#ECFDF3;border:1px solid #ABEFC6;color:#027A48;border-radius:14px;padding:10px 12px;font-size:13px}
+.error{background:#FEF3F2;border:1px solid #FECDCA;color:#B42318;border-radius:14px;padding:10px 12px;font-size:13px}
+
+/* 555max dense grid (Mix + Single share layout, different price source) */
+.leagueHead{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;margin:10px 2px 4px;background:#C7CCD1;padding:5px 8px;border-radius:6px}
+.leagueHead .star{color:#12B76A;font-size:15px;line-height:1}
+.mbox{background:#9AA0A6;border-radius:6px;padding:0;margin-bottom:10px;overflow:hidden}
+.mbox.bigMatch{background:#101828}
+.mtime{color:#fff;font-size:12.5px;font-weight:600;background:#4B5563;padding:4px 8px}
+.mbox.bigMatch .mtime{background:#1D2939;color:#FDB022}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.mcell{position:relative;background:#7A828B;color:#fff;border:0;border-radius:0;min-height:38px;padding:7px 8px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;font-weight:600;font-size:13.5px;line-height:1.2;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;border-top:1px solid rgba(255,255,255,.18);border-left:1px solid rgba(255,255,255,.18)}
+.mcell:first-child{border-left:0}
+.mcell:active{transform:scale(.985)}
+.mcell.sel{background:#F79009;color:#fff}
+.mcell:disabled{opacity:.75}
+.oddsTxt{flex:none;font-weight:800;font-size:13.5px;white-space:nowrap}
+.oddsTxt.pos{color:#FDE68A}
+.oddsTxt.neg{color:#FDE68A}
+.mcell.sel .oddsTxt{color:#fff}
+.badge555{flex:none;background:#12B76A;color:#fff;font-size:11.5px;font-weight:900;padding:3px 7px;border-radius:6px;white-space:nowrap}
+.badge555.flash{animation:flashBg 1.2s}@keyframes flashBg{0%{background:#FDB022;color:#7A2E0E}100%{background:var(--green)}}
+.mou{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:stretch}
+.mou .mcell{min-height:38px;border-top:1px solid rgba(255,255,255,.18)}
+.mouBadge{background:#7A828B;color:#FDE68A;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;padding:0 6px;border-top:1px solid rgba(255,255,255,.18);border-left:1px solid rgba(255,255,255,.18);white-space:nowrap;min-width:52px;text-align:center}
+.mbox.bigMatch .mouBadge{background:#1D2939}
+
+/* Single bet list - same dense grid, clean rows */
+.sbox{background:#9AA0A6;border-radius:6px;overflow:hidden;margin-bottom:10px}
+.sbox.bigMatch{background:#101828}
+.sleagueStrip{background:#C7CCD1;padding:5px 8px;display:flex;align-items:center;gap:6px}
+.sleagueStrip .star{color:#12B76A;font-size:15px;line-height:1}
+.sleagueStrip span{font-weight:800;font-size:14px}
+.stimeStrip{background:#4B5563;color:#fff;padding:4px 8px;font-size:12.5px;font-weight:600}
+.sbox.bigMatch .stimeStrip{background:#1D2939;color:#FDB022}
+.srow{display:grid;grid-template-columns:1fr 1fr}
+.scell{position:relative;background:#7A828B;color:#fff;border:0;padding:7px 8px;min-height:38px;font-weight:600;font-size:13.5px;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;border-top:1px solid rgba(255,255,255,.18);touch-action:manipulation;cursor:pointer}
+.scell+.scell{border-left:1px solid rgba(255,255,255,.18)}
+.scell:active{transform:scale(.985)}
+.scell.sel{background:#F79009;color:#fff}
+.scell .sname{font-weight:600;font-size:13.5px;line-height:1.2}
+.scell .sodds{font-weight:800;font-size:13.5px;white-space:nowrap;color:#FDE68A}
+.scell.sel .sodds{color:#fff}
+.soddsPos{color:#FDE68A}
+.soddsNeg{color:#FDE68A}
+.scell.sel .soddsPos,.scell.sel .soddsNeg{color:#fff}
+.sou{display:grid;grid-template-columns:1fr auto 1fr}
+.souBadge{background:#7A828B;color:#FDE68A;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;padding:0 6px;border-top:1px solid rgba(255,255,255,.18);border-left:1px solid rgba(255,255,255,.18);white-space:nowrap;min-width:52px;text-align:center}
+.sbox.bigMatch .souBadge{background:#1D2939}
+
+/* Match detail view - Image 2 style */
+.detailSection{padding:14px 12px 20px}
+.detailHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.detailClose{background:#EAECF0;border:0;border-radius:12px;width:40px;height:40px;display:grid;place-items:center;font-size:22px;color:#101828;line-height:1}
+.detailCard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 8px 24px rgba(16,24,40,.06)}
+.detailCard.bigMatch{background:#101828;color:#fff;border-color:#1D2939}
+.detailTime{font-size:12px;font-weight:600;color:#667085;text-align:center;margin-bottom:14px}
+.detailCard.bigMatch .detailTime{color:#D0D5DD}
+.detailTeams{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.detailTeam{flex:1;text-align:center;min-width:0}
+.detailTeamName{font-weight:900;font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.detailCard.bigMatch .detailTeamName{color:#fff}
+.detailTeamOdds{display:inline-block;background:#ECFDF3;color:#027A48;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;margin-top:6px;white-space:nowrap}
+.detailCard.bigMatch .detailTeamOdds{background:#1D2939;color:#FDB022;border:1px solid #334155}
+.detailScore{font-size:22px;font-weight:900;color:#101828;white-space:nowrap;flex:none}
+.detailCard.bigMatch .detailScore{color:#FDB022}
+.detailVs{font-size:14px;font-weight:900;color:#E11D2E;flex:none}
+.detailBetRow{display:flex;gap:10px;margin-bottom:10px}
+.detailBetBtn{flex:1;border:2px solid var(--line);background:#fff;border-radius:16px;padding:16px 10px;font-weight:900;font-size:17px;text-align:center;color:#101828;transition:all .15s;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.detailBetBtn:active{transform:scale(.97)}
+.detailBetBtn.sel{border-color:var(--red);background:#FEF3F2;color:#B42318}
+.detailBetBtn.oddsBadge{background:#ECFDF3;color:#027A48;border-color:#ABEFC6}
+.detailBetBtn.oddsBadge.sel{background:#FDB022;color:#7A2E0E;border-color:#FDB022}
+.detailBetBtn .betLabel{font-size:16px;margin-bottom:2px}
+.detailBetBtn .betOdds{font-size:14px;font-weight:800}
+.detailSectionLabel{font-size:13px;font-weight:900;color:#344054;margin:16px 2px 8px}
+.detailCard.bigMatch .detailSectionLabel{color:#FDB022}
+.detailCard .detailTeamBtn{width:100%;border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px 12px;font-weight:900;font-size:16px;text-align:center;color:#101828;transition:all .15s;touch-action:manipulation}
+.detailCard .detailTeamBtn:active{transform:scale(.98)}
+.detailCard .detailTeamBtn.sel{border-color:var(--red);background:#FEF3F2;color:#B42318;box-shadow:0 6px 16px rgba(225,29,46,.25)}
+.detailCard.bigMatch .detailTeamBtn{background:#1D2939;border-color:#334155;color:#fff}
+.detailCard.bigMatch .detailTeamBtn.sel{background:#E11D2E;border-color:#E11D2E;color:#fff}
+.detailCard .detailPickBar{display:flex;justify-content:center;margin-bottom:16px}
+.detailCard .detailPickBar .detailTeamBtn{max-width:320px}
+.detailCard .detailTeamBtn .betOdds{display:block;margin-top:2px}
+.detailCard.bigMatch .detailBetBtn{background:#1D2939;border-color:#334155;color:#fff}
+.detailCard.bigMatch .detailBetBtn.sel{background:#E11D2E;border-color:#E11D2E;color:#fff}
+.detailCard.bigMatch .detailBetBtn.oddsBadge{background:#1D2939;color:#FDB022;border-color:#334155}
+.detailCard.bigMatch .detailBetBtn.oddsBadge.sel{background:#FDB022;color:#7A2E0E;border-color:#FDB022}
+
+.bottomBar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:linear-gradient(180deg,#7F1D1D,#111827);backdrop-filter:blur(20px);color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.bottomInner{max-width:720px;margin:auto;display:flex;gap:8px;align-items:center}
+.bottomInner input{flex:1;background:#fff;color:#111827;border:2px solid #FECDC2;border-radius:14px}
+.goBtn{background:linear-gradient(180deg,#F04438,#D92D20);color:#fff;border:0;border-radius:999px;padding:13px 20px;font-weight:900;font-size:15px;box-shadow:0 10px 22px rgba(225,29,46,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+#slipSummary{max-width:720px;margin:7px auto 0;font-size:12px;color:#FFE1E4;line-height:1.5}
+.drawer{position:fixed;inset:0;z-index:60;display:none}
+.drawer.open{display:block}
+.drawerBg{position:absolute;inset:0;background:rgba(16,24,40,.45);backdrop-filter:blur(3px)}
+.drawerPanel{position:absolute;left:0;top:0;bottom:0;width:min(86vw,330px);background:#fff;overflow:auto;display:flex;flex-direction:column;padding:0 10px 10px}
+.drawerHead{background:linear-gradient(180deg,#E11D2E,#B80F22);color:#fff;padding:18px 16px;margin:0 -10px 8px}
+.ditem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#FFFBFB;border:0;border-radius:14px;margin:3px 0;padding:11px 13px;font-size:13.5px;font-weight:600;color:#1D2939}
+.ditem .arw{margin-left:auto;color:#98A2B3}
+.ditem .flag{margin-left:auto;font-size:13px}
+.ruleHead{color:#D92D20;font-weight:900;margin:18px 0 6px}
+.ruleBody{font-size:14px;line-height:1.75}
+.betItem{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;background:#FAFAFB;font-size:13.5px;line-height:1.6}
+.receipt{border:1.5px solid #FECDCA;border-radius:20px;overflow:hidden;margin-bottom:14px;background:#fff;box-shadow:0 8px 24px rgba(16,24,40,.07)}
+.receiptHead{background:linear-gradient(180deg,#E11D2E,#C8102E);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.receiptLeg{padding:12px 14px;border-top:1px solid var(--line)}
+.receiptLeg:first-of-type{border-top:0}
+.legType{display:inline-block;font-weight:900;font-size:12px;padding:4px 10px;border-radius:999px;background:#FEF3F2;color:#B42318;margin-bottom:6px}
+.legType.ou{background:#FFFAEB;color:#B54708}
+.searchbar{display:grid;grid-template-columns:1fr auto;gap:8px;margin:10px 0 4px}
+body.login-mode .wrap{max-width:none;padding:0;margin:0}body.login-mode .footer{display:none}body.login-mode{height:100dvh;overflow:hidden}.loginWrap{height:100vh;height:100dvh;min-height:0;display:grid;place-items:stretch;padding:0}
+.seg{display:flex;background:#EAECF0;border-radius:13px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:10px;padding:9px;font-weight:800;color:#475467}
+.seg button.on{background:#fff;color:var(--red);box-shadow:0 2px 8px rgba(16,24,40,.14)}
+.footer{text-align:center;color:#98A2B3;font-size:12px;padding:18px}
+h2{margin:0 0 8px;font-size:19px}h3{margin:0 0 8px}
+.segLang{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.segLang button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px;font-weight:800;font-size:15px}
+.segLang button.on{border-color:#E11D2E;background:#FFF4F2;color:#E11D2E}
+.flagBtn{font-size:20px;margin-right:6px}
+.oddsGuide{font-size:15px;line-height:1.9;white-space:pre-wrap}
+
+/* Gaming sport style */
+.loginCardGame{background:linear-gradient(180deg,rgba(255,241,214,.55),rgba(255,255,255,.30) 45%,rgba(90,70,60,.22));backdrop-filter:blur(3px) saturate(1.15);border:0;border-left:1px solid rgba(255,255,255,.8);border-right:1px solid rgba(255,255,255,.8);border-radius:0;padding:calc(18px + env(safe-area-inset-top)) 16px calc(26px + env(safe-area-inset-bottom));width:100%;height:100%;min-height:0;display:flex;flex-direction:column;justify-content:center;box-shadow:none}
+.loginHero{position:relative;text-align:center;padding:4px 0 10px;margin-bottom:4px}
+.loginGlow{position:absolute;inset:-10px 30% auto;height:120px;background:radial-gradient(ellipse at center,rgba(225,29,46,.28),transparent 65%);filter:blur(6px);pointer-events:none}
+.loginLogo{width:76px;height:76px;border-radius:50%;border:4px solid #E11D2E;object-fit:cover;background:#fff;box-shadow:0 12px 30px rgba(225,29,46,.35);position:relative}
+.loginName{margin:8px 0 2px;font-size:22px;font-weight:900;letter-spacing:.2px}
+.loginSlogan{color:#E11D2E;font-weight:800;font-size:14px}
+.loginBadge{display:inline-block;margin-top:8px;background:#101828;color:#FDB022;font-size:10.5px;font-weight:900;letter-spacing:2.5px;padding:6px 12px;border-radius:999px}
+.gameInput{display:block;width:100%;background:rgba(249,250,251,.62);border:1.5px solid #EAECF0;border-radius:14px;padding:12px}
+.gameInput:focus{outline:none;border-color:#E11D2E;background:#fff;box-shadow:0 0 0 4px rgba(225,29,46,.12)}
+.btnGame{width:100%;margin-top:14px;background:linear-gradient(180deg,#F04438,#D92D20);color:#fff;border:0;border-radius:18px;padding:16px;font-weight:900;font-size:17px;letter-spacing:.4px;box-shadow:0 14px 30px rgba(225,29,46,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.btnGame:active{transform:scale(.98)}
+.btnGameGhost{width:100%;background:#fff;color:#E11D2E;border:1.5px solid #FECDCA;border-radius:14px;padding:11px;font-weight:800}
+.testBox{margin-top:14px;background:rgba(255,247,247,.58);border:1px solid #FECDCA;border-radius:16px;padding:12px}
+.tile{background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,247,247,.84));border:1.5px solid #FEE4E2;border-radius:16px;padding:12px 10px 10px;text-align:center;font-weight:900;font-size:15px;box-shadow:0 8px 20px rgba(225,29,46,.10);transition:transform .12s,box-shadow .12s;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tile:active{transform:scale(.96);box-shadow:0 4px 12px rgba(225,29,46,.18)}
+.tile .ic{font-size:24px;display:block;margin-bottom:5px;line-height:1;filter:drop-shadow(0 4px 8px rgba(16,24,40,.18))}
+
+/* Gaming font polish */
+body{letter-spacing:.1px}
+h1,h2,h3{letter-spacing:.2px}
+.balGrid b{font-weight:900}
+.tile{letter-spacing:.2px}
+.mcell,.scell{letter-spacing:.2px}
+input,select{font-weight:600}
+
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#101828;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 16px 40px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.mbox.bigMatch{background:#101828;box-shadow:0 10px 26px rgba(16,24,40,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+.mbox.bigMatch .mtime{color:#D0D5DD}
+.mbox.bigMatch .mcell{background:#1D2939}
+.mbox.bigMatch .mcell.sel{background:#F79009;color:#fff}
+.sbox.bigMatch .scell.sel{background:#F79009;color:#fff}
+.mcell.sel,.scell.sel{box-shadow:inset 0 0 0 2px #F79009}
+.bigPill{display:inline-block;background:#FDB022;color:#7A2E0E;font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle;letter-spacing:.4px}
+.cellName{min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+.receiptBox555{background:#D0D5DD;border-radius:16px;padding:12px;margin:0 0 12px}
+.receiptBox555.bigMatch{background:#101828}
+.receiptBox555.bigMatch .rTime,.receiptBox555.bigMatch .rTeams{color:#fff}
+.receiptBox555.bigMatch .rLeague{color:#FDB022}
+.rLeague{font-weight:800;font-size:14px;margin-bottom:2px}
+.rTime{color:#344054;font-size:12.5px;font-weight:600;margin-bottom:8px}
+.rTeams{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.rTeam{background:#667085;color:#fff;border-radius:11px;padding:11px 12px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.receiptBox555.bigMatch .rTeam{background:#1D2939}
+.rTeam.picked{background:linear-gradient(180deg,#F04438,#D92D20)}
+.rBadge{background:#12B76A;color:#fff;font-size:12.5px;font-weight:800;padding:5px 9px;border-radius:9px;white-space:nowrap;flex:none}
+.rBadge.ouBadge{background:#12B76A}
+.rPickLine{font-weight:900;font-size:14px}
+
+.cfTable{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:16px;border:1.5px solid #FEE4E2;background:#fff}
+.cfTable th{background:#101828;color:#fff;font-size:12px;font-weight:800;padding:7px 8px;text-align:center}
+.cfTable td{padding:6px 8px;vertical-align:middle;border-top:1px solid #FEF3F2;font-size:12.5px;line-height:1.4}
+.cfTable tr:nth-child(even) td{background:#FFFBFB}
+.cfPrice{color:#0EA5C6;font-weight:800;white-space:nowrap}
+.cfPick{font-weight:800;color:#B42318;text-align:center}
+.cfVs{color:#667085;font-size:12px;font-weight:700}
+.cfAmt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.cfAmtCell{border-radius:14px;padding:12px;text-align:center}
+.cfAmtCell .k{display:block;font-size:12px;font-weight:800;margin-bottom:4px}
+.cfAmtCell .v{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums}
+.histBox{background:#D0D5DD;border-radius:16px;padding:10px 10px 12px;margin-bottom:14px}
+.histBox.bigMatch{background:#101828}
+.histBox.bigMatch .mtime{color:#D0D5DD}
+/* History / receipt pick box - 555 style, only-placed-row shown */
+.histBox{border-radius:16px;padding:12px;margin-bottom:10px;background:#fff;border:1.5px solid #E4E7EC}
+.histBox.bigMatch{background:#101828;border-color:#1D2939}
+.histBox .hTime{font-size:12px;font-weight:700;color:#667085;margin-bottom:4px}
+.histBox.bigMatch .hTime{color:#D0D5DD}
+.histBox .hLeague{font-size:12px;font-weight:700;color:#98A2B3;margin-bottom:8px}
+.histBox.bigMatch .hLeague{color:#FDB022}
+.hRow{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center}
+.hCell{background:#667085;color:#fff;border-radius:12px;min-height:52px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:14px;line-height:1.3}
+.histBox.bigMatch .hCell{background:#1D2939}
+.hCell.picked{background:linear-gradient(180deg,#F04438,#D92D20);box-shadow:0 6px 16px rgba(225,29,46,.4)}
+.hBadge{flex:none;background:#12B76A;color:#fff;font-size:12.5px;font-weight:800;padding:5px 9px;border-radius:9px;white-space:nowrap}
+.hPickName{display:block;text-align:center;font-weight:900;font-size:15px;color:#B42318;margin-top:8px}
+.hPickName.teamPick{color:#101828}
+.histBox.bigMatch .hPickName{color:#F04438}
+.histBox.bigMatch .hPickName.teamPick{color:#fff}
+.histScore{background:#12B76A;color:#fff;font-weight:900;font-size:13px;border-radius:8px;padding:4px 8px;white-space:nowrap}
+.histScoreEmpty{background:#667085;color:#98A2B3;font-weight:900;font-size:13px;border-radius:8px;padding:4px 9px}
+.histFoot{background:#101828;color:#fff;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#view-detail{display:none!important}
+
+/* Receipt table (Image 2 style) */
+.rTable{width:100%;border-collapse:collapse;background:#fff;font-size:13px;line-height:1.45}
+.rTable th{background:#6B7280;color:#fff;font-size:13px;font-weight:800;padding:9px 8px;text-align:center;border:1px solid #fff}
+.rTable td{padding:9px 10px;vertical-align:top;border:1px solid #E5E7EB;background:#fff}
+.rTable tr:nth-child(even) td{background:#F9FAFB}
+.rTable .rNo{text-align:center;font-weight:800;width:40px;color:#111827}
+.rTable .rMatchCell{font-weight:700;color:#111827}
+.rTable .rVs{color:#111827;font-size:12px;font-weight:600;margin:2px 0}
+.rOddsBlue{color:#0284C7;font-weight:800;white-space:nowrap}
+.rTable .rPickCol{text-align:center;vertical-align:middle}
+.rTable .rPickCol span{display:inline-block;font-weight:800;color:#111827;font-size:14px}
+.rStakeRow{display:grid;grid-template-columns:1fr 1fr;margin-top:0}
+.rStakeLabel{background:#9CA3AF;color:#fff;font-weight:800;font-size:14px;padding:12px 14px;text-align:center}
+.rStakeVal{background:#9CA3AF;color:#fff;font-weight:800;font-size:15px;padding:12px 14px;text-align:center;font-variant-numeric:tabular-nums;border-left:1px solid #fff}
+.histTableWrap{border-radius:0;overflow:hidden}
+.histFoot{background:#9CA3AF;color:#fff;font-weight:800;font-size:14px;padding:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:0}
+
+.bigToggleRow{display:flex;gap:8px;align-items:center;margin:8px 0 2px;flex-wrap:wrap}
+.bigToggleBtn{border:1.5px solid #FECDCA;background:#fff;color:#B42318;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px}
+.bigToggleBtn.on{background:#101828;color:#FDB022;border-color:#101828}
+.bigSectionHead{font-weight:900;font-size:14px;color:#101828;margin:14px 2px 8px;display:flex;align-items:center;gap:8px}
+.bigSectionHead .bar{height:3px;flex:1;background:linear-gradient(90deg,#F79009,#FECDC2);border-radius:99px}
+
+/* 555max bet flow: success popup + history summary + grid detail */
+.modalOverlay{position:fixed;inset:0;background:rgba(16,24,40,.55);z-index:90;display:none;align-items:center;justify-content:center;padding:18px}
+.modalOverlay.open{display:flex}
+.successCard{background:#fff;border-radius:22px;width:min(420px,94vw);padding:26px 22px 18px;text-align:center;box-shadow:0 24px 60px rgba(16,24,40,.35)}
+.successCard .check{font-size:46px;color:#12B76A;line-height:1}
+.successCard .sTitle{font-size:20px;font-weight:900;color:#12B76A;margin:8px 0 6px;letter-spacing:.3px}
+.successCard .sMsg{font-size:16px;font-weight:700;color:#101828;line-height:1.5}
+.successCard .sSub{font-size:13px;color:#667085;margin-top:6px}
+.successCard .sOk{margin-top:18px;background:none;border:0;color:#2E90FA;font-size:16px;font-weight:800;cursor:pointer;padding:8px 18px}
+.betSummaryCard{background:#fff;border-radius:14px;box-shadow:0 6px 20px rgba(16,24,40,.10);padding:14px 14px 12px;margin-bottom:12px;cursor:pointer;border:1px solid #EAECF0}
+.betSummaryTop{display:flex;justify-content:flex-end;margin-bottom:8px}
+.betSummaryDate{background:#0096C7;color:#fff;font-weight:800;font-size:13.5px;padding:5px 10px;border-radius:8px}
+.betSummaryRows{font-size:15px;line-height:1.65;color:#101828}
+.betSummaryRows .k{color:#667085;width:38%;display:inline-block;vertical-align:top}
+.betSummaryRows .v{font-weight:700}
+.betSummaryRows .active{color:#D92D20;font-weight:900}
+.gDetailHead{background:#111827;color:#fff;border-radius:12px 12px 0 0;padding:10px 14px;font-weight:800;font-size:14px}
+.gBox{background:#9AA0A6;border-radius:10px;overflow:hidden;margin-bottom:12px}
+.gBox.bigMatch{background:#101828}
+.gTime{color:#fff;font-size:13px;font-weight:600;background:#4B5563;padding:6px 8px}
+.gBox.bigMatch .gTime{background:#1D2939;color:#FDB022}
+.gRow{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:stretch}
+.gTeam{background:#667085;color:#fff;min-height:44px;padding:10px 8px;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;font-weight:600;font-size:14px;line-height:1.25;border-top:1px solid rgba(255,255,255,.18);border-left:1px solid rgba(255,255,255,.18)}
+.gTeam:first-child{border-left:0}
+.gTeam.picked{background:#F79009}
+.gSceneScores{display:flex;gap:4px;align-items:stretch}
+.gScore{background:#12B76A;color:#fff;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;min-width:30px;padding:0 6px;border-top:1px solid rgba(255,255,255,.18);text-align:center}
+.gBadge{background:#12B76A;color:#fff;font-size:13px;font-weight:900;padding:4px 8px;border-radius:8px;white-space:nowrap;flex:none}
+.gOuRow{display:grid;grid-template-columns:1fr 56px 1fr;gap:0;align-items:stretch}
+.gOu{background:#667085;color:#fff;min-height:44px;padding:10px 8px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:14px;border-top:1px solid rgba(255,255,255,.18);border-left:1px solid rgba(255,255,255,.18)}
+.gOu:first-child{border-left:0}
+.gOu.picked{background:#F79009}
+.gOuBadge{background:#12B76A;color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;border-top:1px solid rgba(255,255,255,.18);border-left:1px solid rgba(255,255,255,.18)}
+.gFooter{background:#111827;color:#fff;padding:12px 14px;font-size:15px;line-height:1.6}
+.gFooter .row2{display:flex;justify-content:space-between;font-weight:700}
+
+/* Leg result color classes for grid detail */
+.gBox.leg-win{border:2px solid #12B76A;}
+.gBox.leg-win .gTime{background:#12B76A;}
+.gBox.leg-win.bigMatch .gTime{background:#12B76A;color:#fff;}
+.gBox.leg-loss{border:2px solid #F04438;}
+.gBox.leg-loss .gTime{background:#F04438;}
+.gBox.leg-loss.bigMatch .gTime{background:#F04438;color:#fff;}
+.gBox.leg-push{border:2px solid #FDB022;}
+.gBox.leg-push .gTime{background:#FDB022;color:#7A2E0E;}
+.gBox.leg-push.bigMatch .gTime{background:#FDB022;color:#7A2E0E;}
+.gBox.leg-void{border:2px solid #FDB022;}
+.gBox.leg-void .gTime{background:#FDB022;color:#7A2E0E;}
+.gBox.leg-void.bigMatch .gTime{background:#FDB022;color:#7A2E0E;}
+.gBox.leg-pending .gTime{background:#667085;}
+.gBox.leg-pending.bigMatch .gTime{background:#1D2939;color:#D0D5DD;}
+.gLegStatus{font-size:12px;font-weight:800;padding:6px 8px;text-align:center;background:#101828;color:#F2F4F7;}
+.gBox.leg-win .gLegStatus{color:#12B76A;background:#101828;}
+.gBox.leg-loss .gLegStatus{color:#F04438;background:#101828;}
+.gBox.leg-push .gLegStatus,.gBox.leg-void .gLegStatus{color:#FDB022;background:#101828;}
+.gBox.leg-pending .gLegStatus{color:#D0D5DD;background:#101828;}
+
+/* Half status color for bet summary */
+.betSummaryRows .half{color:#DC6803;font-weight:900;}
+
+/* History date section */
+.historySection{margin-bottom:16px;}
+.historySectionHeader{background:#101828;color:#fff;padding:10px 14px;font-weight:800;font-size:14px;border-radius:10px 10px 0 0;margin-bottom:0;}
+.historySectionHeader.today{background:linear-gradient(90deg,#E11D2E,#F79009);}
+
+.slipErr{color:#FDB022!important;font-weight:900}
+@keyframes slipShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.shake{animation:slipShake .45s}
+
+
+.chipRow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{border:1.5px solid #FECDCA;background:rgba(255,255,255,.12);color:#FFE1E4;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;cursor:pointer}
+.chip:active{background:#F79009;color:#fff;border-color:#F79009}
+.chipMax{border-color:#FDB022;color:#FDB022}
+.confirmBar{position:sticky;bottom:0;z-index:5;margin-top:8px;background:#FFFAEB;border:1.5px solid #FEDF89;color:#93370D;border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:800;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.confirmBtns{display:flex;gap:6px;flex:none}
+.confirmYes{background:#D92D20;color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:900;font-size:13px;cursor:pointer}
+.confirmNo{background:#fff;color:#93370D;border:1.5px solid #FEDF89;border-radius:999px;padding:8px 12px;font-weight:800;font-size:13px;cursor:pointer}
+
+</style></head>
+<body class="login-mode">
+<div class="top" id="appTop"><div class="toprow">
+<button class="iconBtn" onclick="toggleDrawer(true)" aria-label="menu">☰</button>
+<img class="logoBig" src="logo.jpg" alt="">
+<div class="brandStack"><h1>Pho Thu Taw</h1><div class="tag" data-i18n="slogan">စိတ်ချရွှင်ပျော် ဖိုးသူတော်</div></div>
+</div></div>
+<div class="wrap">
+<div id="loginView" class="loginWrap"><div class="loginCardGame">
+<div class="loginHero">
+<div class="loginGlow"></div>
+<img src="logo.jpg" class="loginLogo" alt="">
+<h2 class="loginName">Pho Thu Taw</h2>
+<div class="loginSlogan" data-i18n="slogan">စိတ်ချရွှင်ပျော် ဖိုးသူတော်</div>
+</div>
+<label>User Name</label><input id="loginUser" placeholder="User Name" autocomplete="username" class="gameInput">
+<label>Password</label><input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" class="gameInput">
+<div id="loginMsg" style="margin-top:10px"></div>
+<button class="btnGame" onclick="doLogin()" data-i18n="login">ဝင်မည်</button>
+<label style="display:flex;align-items:center;gap:8px;margin:10px 2px 0;font-weight:800;font-size:14px"><input type="checkbox" id="rememberLogin" checked style="width:18px;height:18px;accent-color:#E11D2E"> Remember me</label>
+</div></div>
+
+<div id="appView" class="hidden">
+<div id="view-home">
+<div class="marqueeBar"><div class="marqueeTrack">ဖိုးသူတော်ကို အားပေးကြတဲ့ ချစ်ညီကိုယ်တစ်ဦးချင်းစီကို ကျေးဇူးအများကြီး တင်ပါတယ်။ မကြာခင်မှာ ဖိုးသူတော် ဆော့ဝဲမှာ ပိုကောင်းတဲ့ ပရိုမိုးရှင်းအစီအစဉ်တွေနဲ့ ဘောနပ်အစီအစဉ်တွေ များစွာ ပြုလုပ်ဖို့ အစီအစဉ်ရှိပါကြောင်း သတင်းကောင်းပါးအပ်ပါသည်။</div></div>
+<div class="card balance">
+
+<div class="balGrid"><div><b id="kBalance">0</b><span data-i18n="balance">လက်ကျန်ငွေ</span></div></div>
+</div>
+<div class="menuGrid">
+<button class="tile" onclick="go('mix')"><span class="ic">⚽️</span><span data-i18n="mix">မောင်း</span><small data-i18n="mixSub">ပွဲများစွာ ပေါင်းလောင်းရန်</small></button>
+<button class="tile" onclick="go('single')"><span class="ic">🏆</span><span data-i18n="single">ဘော်ဒီ/ဂိုးပေါင်း</span><small data-i18n="singleSub">တစ်ပွဲချင်း လောင်းရန်</small></button>
+<button class="tile" onclick="go('history')"><span class="ic">🕐</span><span data-i18n="activeBets">လောင်းထားသောပွဲစဉ်များ</span></button>
+<button class="tile" onclick="go('results')"><span class="ic">📅</span><span data-i18n="results">ပွဲစဉ်ဟောင်းများ / ရလဒ်များ</span></button>
+<button class="tile" onclick="go('wallet')"><span class="ic">💰</span><span data-i18n="wallet">ငွေစာရင်း</span></button>
+<button class="tile" onclick="openRules()"><span class="ic">📜</span><span data-i18n="rules">စည်းကမ်းသတ်မှတ်ချက်များ</span></button>
+</div>
+</div>
+
+<section id="view-mix" class="hidden">
+<div class="row" style="justify-content:space-between"><h2 data-i18n="mix">မောင်း</h2><button class="btn2" onclick="refreshManual()">↻ <span data-i18n="refresh">Refresh</span></button></div>
+<div style="margin:10px 0 4px"><select id="leagueMix" style="width:100%" onchange="renderMix()"></select></div>
+<div id="matchesMix"></div>
+</section>
+
+<section id="view-single" class="hidden">
+<div class="row" style="justify-content:space-between"><h2 data-i18n="single">ဘော်ဒီ/ဂိုးပေါင်း</h2><button class="btn2" onclick="refreshManual()">↻ <span data-i18n="refresh">Refresh</span></button></div>
+<div style="margin:10px 0 4px"><select id="leagueSingle" style="width:100%" onchange="renderSingle()"></select></div>
+<div id="matchesSingle"></div>
+</section>
+
+<section id="view-detail" class="hidden">
+<div class="detailSection">
+ <div class="detailHeader"><h2 id="detailTitle">ပွဲအချက်အလက်</h2><button class="detailClose" onclick="closeDetail()">✕</button></div>
+ <div class="detailCard" id="detailCard"></div>
+ <div style="text-align:center;margin-top:14px"><button class="btnRed" onclick="closeDetail()" style="width:70%">Close</button></div>
+</div>
+</section>
+
+<section id="view-history" class="hidden"><h2 data-i18n="activeBets">လောင်းထားသောပွဲစဉ်များ</h2><div class="card" style="padding:10px 12px;margin-bottom:12px"><label style="margin-top:0">နေ့ရက်</label><select id="histDateFilter" onchange="renderHistory()"><option value="">အားလုံး</option></select><input type="date" id="histDateInput" onchange="syncHistFilter(this.value)" style="margin-top:8px;width:100%"></div><div id="betHistory"></div></section>
+<section id="view-results" class="hidden"><h2 data-i18n="results">ပွဲပြီးရလဒ်များ</h2><div class="card" style="padding:10px 12px;margin-bottom:12px"><label style="margin-top:0">နေ့ရက်</label><select id="resDateFilter" onchange="renderResults()"><option value="">အားလုံး (၃ ရက်)</option></select><input type="date" id="resDateInput" onchange="syncResFilter(this.value)" style="margin-top:8px;width:100%"></div><div id="resultsList"></div></section>
+<section id="view-wallet" class="hidden">
+<div class="card"><h2 data-i18n="wallet">ငွေစာရင်း</h2><div style="margin:8px 0 10px"><label style="margin-top:0">နေ့ရက်</label><select id="walDateFilter" onchange="renderWallet()"><option value="">အားလုံး</option></select><input type="date" id="walDateInput" onchange="syncWalFilter(this.value)" style="margin-top:8px;width:100%"></div><div id="walletList"></div></div>
+</section>
+<section id="view-rules" class="hidden"><div class="card" id="rulesContent"></div></section>
+<section id="view-receipt" class="hidden"><div id="receiptBox"></div><button class="btnRed" style="width:100%" onclick="go('history')" data-i18n="backHist">လောင်းမှတ်တမ်းသို့ ပြန်သွားမည်</button></section>
+<section id="view-odds" class="hidden"><div class="card" id="oddsContent"></div></section>
+<section id="view-changepw" class="hidden"><div class="card" id="changePwContent"></div></section>
+<section id="view-lang" class="hidden"><div class="card"><h2 id="langTitle">ဘာသာစကားရွေးရန်</h2><div id="langList"></div></div></section>
+<section id="view-mainmenu" class="hidden"><div class="card" id="mainMenuContent"></div></section>
+</div></div>
+
+<div id="bottomBar" class="bottomBar hidden"><div class="bottomInner">
+<div id="slipInfo" style="min-width:86px;font-size:13px;line-height:1.35;font-weight:800"></div>
+<input id="betAmount" type="number" inputmode="numeric" placeholder="လောင်းငွေ">
+<button class="goBtn" onclick="placeBet()" data-i18n="place">လောင်းမည်</button>
+</div><div id="confirmBar" class="confirmBar hidden"><span id="confirmText"></span><span class="confirmBtns"><button type="button" class="confirmYes" id="confirmYesBtn" onclick="placeBet()">ဟုတ်ကဲ့ လောင်းမည်</button><button type="button" class="confirmNo" onclick="resetConfirm()">မလုပ်တော့ပါ</button></span></div><div id="slipSummary"></div></div>
+
+<div class="drawer" id="drawer"><div class="drawerBg" onclick="toggleDrawer(false)"></div>
+<div class="drawerPanel">
+<div class="drawerHead"><div class="row"><img src="logo.jpg" style="width:52px;height:52px;border-radius:50%;border:2.5px solid #fff;object-fit:cover"><div><b id="drawerUser">user1</b><div id="drawerRole" style="opacity:.85;font-size:12px">Username</div></div></div></div>
+<button class="ditem" onclick="toggleDrawer(false);openRules()"><span style="font-size:18px">📜</span> <span data-i18n="rules">စည်းကမ်းသတ်မှတ်ချက်များ</span><span class="arw">›</span></button>
+<button class="ditem" onclick="toggleDrawer(false);go('changepw')"><span style="font-size:18px">🔒</span> <span data-i18n="changePw">စကားဝှက် ပြောင်းရန်</span><span class="arw">›</span></button>
+<button class="ditem" onclick="toggleDrawer(false);go('home')"><span style="font-size:18px">⚽</span> <span data-i18n="mainMenu">ပင်မမီနူး</span><span class="arw">›</span></button>
+<button class="ditem" onclick="toggleDrawer(false);go('odds')"><span style="font-size:18px">🧮</span> <span data-i18n="oddsGuide">ကြေးကြည့်နည်း</span><span class="arw">›</span></button>
+<button class="ditem" onclick="toggleDrawer(false);go('lang')"><span style="font-size:18px">🌐</span> <span data-i18n="appLang">ဘာသာစကားရွေးရန်</span><span class="flag" id="appLangFlag">🇲🇲 🇬🇧</span><span class="arw">›</span></button>
+<button class="ditem" onclick="toggleDrawer(false);go('wallet')">💰 <span data-i18n="wallet">ငွေစာရင်း</span><span class="arw">›</span></button>
+<button class="ditem" onclick="toggleDrawer(false);go('history')">🧾 <span data-i18n="activeBets">လောင်းထားသောပွဲစဉ်များ</span><span class="arw">›</span></button>
+<div style="margin-top:auto">
+<button class="ditem" style="color:#B42318" onclick="logout()"><span style="font-size:18px">↪</span> <span data-i18n="logout">ထွက်ရန်</span></button>
+<div class="muted" style="padding:10px;text-align:center;font-size:12px" id="drawerVer">Version (Demo)</div>
+</div>
+</div></div>
+<div class="footer">Pho Thu Taw • <span data-i18n="demo">စမ်းသပ်ဗားရှင်း</span></div>
+
+<script>
+const RULES_HTML = `
+<h2>စည်းကမ်းသတ်မှတ်ချက်များ</h2>
+<div class="ruleHead">** Rule No (1)</div><div class="ruleBody">ဘော်ဒီ/ဂိုးပေါင်းများကို အနည်းဆုံး (1000) ကျပ်မှ အများဆုံး (500000) ကျပ်အထိ ကစားနိုင်ပါသည်။</div>
+<div class="ruleHead">** Rule No (2)</div><div class="ruleBody">မောင်း�들을 အနည်းဆုံး (၂) ပွဲမှ (၁၂) ပွဲအထိ ကစားနိုင်ပြီး၊ ရွေးချယ်ထားသောပွဲစဉ်များ အတွင်းမှ ပွဲပျက်(မကန်ဖြစ်ပါက)ခဲ့လျှင် ကျန်ပွဲစဉ်များ အတိုင်း အပြောင်းအလဲ မရှိ အလျော်အစား ဆက်လက် လုပ်ဆောင်ပါမည်။</div>
+<div class="ruleHead">** Rule No (3)</div><div class="ruleBody">ရွေးထားသော မောင်းများမှ ပွဲစဉ်အကုန် မကန်ဖြစ်ပါက ကစားငွေအား ပြန်လည်ရရှိပါမည်။</div>
+<div class="ruleHead">** Rule No (4)</div><div class="ruleBody">သတ်မှတ်ရက်အတွင်း နောက်တစ်နေ့ 10:30 am အတွင်း result(ပွဲစဉ်မပြီးသော) မထွက်သော ပွဲစဉ်များအား အလျော်အစား ပြုလုပ်ပေးမည်မဟုတ်ပါ။</div>
+<div class="ruleHead">** Rule No (5)</div><div class="ruleBody">ဘော်ဒီ / ဂိုးပေါင်း ကစားရာတွင် ပွဲကြီး ပွဲသေး ပေါ်မူတည်ပြီး အကောက်မတူပါ။<br>ပွဲကြီး 5% ပွဲသေး 3% ကောက်ပါသည်။<br>ပွဲကြီးကို အနက်ရောင်အကွက်ဖြင့် ပြ၍ ပွဲသေးကို မီးခိုးရောင်အကွက်ဖြင့် ပိုင်းခြားထားပါသည်。</div>
+<div class="ruleHead">** Rule No (6)</div><div class="ruleBody">ဂိုးရလဒ်များကို မြန်မာကြေးထွက်ရှိသော Betting Company (1.ibet789 / 2. Sportbooks365) များဖြင့် အလျော်အစား ပြုလုပ်ပြီး အဆိုပါ Company များမှ 10:30 am ထိမထွက်ရှိပါက 1.Flash Score, 2.Live Score အားကြည့်ရှုပြီး မတွေ့ရှိပါက သက်ဆိုင်ရာ အဖွဲ့ချုပ်၏ ရလဒ်ကို အတည်ပြုပါမည်။</div>
+<div class="ruleHead">** Rule No (7)</div><div class="ruleBody">ဂိုးရလဒ်များထည့်သွင်းရာတွင် အချို့ပွဲစဉ်များသည် ညပိုင်းတွင် ရလဒ်တစ်မျိုး ထွက်ပေါ်ပြီး မနက်ပိုင်းတွင် ရလဒ်တစ်မျိုးဖြင့် ပြင်ဆင်ပြောင်းလဲထွက်ပေါ်ခြင်းများ ရှိပါက နေ့ခင်း (12:00 pm) အထိသာ အကြောင်းကြားခြင်းများအား လက်ခံပြင်ဆင်ပြောင်းလဲပေးပါမည်။</div>
+<div class="ruleHead">** Rule No (8)</div><div class="ruleBody">အချိန်စောကန်သွားသော ပွဲစဉ်များ ရှိခဲ့လျှင် အခြား Betting Company များနည်းတူမဟုတ်ပဲ Pho Thu Taw တွင်မူလအချိန်အတိုင်းဖွင့်ထားမိပါက အဆိုပါပွဲအား cancel match ပြုလုပ်ပါမည်။</div>
+<div class="ruleHead">** Rule No (9)</div><div class="ruleBody">မောင်းအကောက်% တွင် ပွဲပျက်အားထည့်တွက်ပါသည်။ ဥပမာ နှစ်မောင်းကစားထားပြီး တစ်ပွဲပျက်ပါက ဘော်ဒီအကောက်ဖြင့်မကောက်ဘဲ နှစ်မောင်းအဖြစ်သာ ကောက်ပါသည်။</div>
+<div class="ruleHead">** Rule No (10)</div><div class="ruleBody">အငြင်းပွားဖွယ်ရာ ကိစ္စများပေါ်ပေါက်လာပါက အများနှင့် နိုင်မည်သုံးသပ်ရသည့်အတွက် Pho Thu Taw ၏ ဆုံးဖြတ်ချက်သာ အ�တည်မှတ်ယူပါမည်။</div>
+<div class="ruleHead">** Rule No (11)</div><div class="ruleBody">နည်းပညာချို့ယွင်းရှိ၍ အခြားသော betting company များနှင့် စျေးနှုန်းပေါက်ကြေး (လွန်စွာ) ကွဲလွဲမှု ဖြစ်ပေါ်မိပါက ၎င်းစျေးဖြင့်ယူထားသော ဘော်ဒီစောင်များအား Cancel ပြုလုပ်ပြီး မောင်းအစောင့်များတွင် အဆိုပါပွဲအား Cancel ပြုလုပ်ပြီး ကျန်အသင်းများဖြင့် အလျော်အစားပြုလုပ်ပါမည်။</div>
+<div class="ruleHead">** Rule No (12)</div><div class="ruleBody">ပွဲမှန်မဟုတ်သော ပွဲစဉ်များပါရှိပါက ၎င်းပွဲစဉ်အား အလျော်အစား မပြုလုပ်ဘဲ Cancel Match ပြုလုပ်ပြီး ကစားငွေပြန်အမ်းပေးပါမည်။</div>
+<div class="ruleHead">** Rule No (13)</div><div class="ruleBody">မောင်းအကောက်% တွင် ပွဲပျက်အားထည့်တွက်ပါသည်။ ဥပမာ နှစ်မောင်းကစားထားပြီး တစ်ပွဲပျက်ပါက ဘော်ဒီအကောက်ဖြင့်မကောက်ဘဲ နှစ်မောင်းအဖြစ်သာ ကောက်ပါသည်။</div>
+<div class="ruleHead">** Rule No (14)</div><div class="ruleBody">သာမန်ကစားခြင်းမဟုတ်ဘဲ ကြေးအဟာသိန်းကြား ထိုးကစားပါက အဆိုပါ user ၏ ကြေးထိုးအကြောင်းအား reject ပြုလုပ်ပါမည်။
+`;
+const ODDS_GUIDE = {
+ my:[
+  {h:'အပြည့်မောင်း တွက်နည်း', lines:[
+    'ဥပမာ-(၅)သင်းမောင်း&nbsp;&nbsp;အပြည့်နိုင်င်&nbsp;&nbsp;(ထိုးငွေ ၅၀၀၀)',
+    'ဆတိုးမောင်းဖြစ်လို့အပြည့်နိုင်လျှင်(၂)နဲ့မြှောက်ပြီး အကောက်သာ နုတ်',
+    '<b>5000 x2x2x2x2x2 =160000</b>',
+    '<b>160000 - (15%) =136000</b>',
+    '']},
+  {h:'ပြားစွန်းနိုင်ရှုံး တွက်နည်း', lines:[
+    'ဥပမာ-(၅)သင်းမောင်း၊ ၃ သင်း အပြည့်နိုင် + ၁ သင်း ၈၀ နိုင် + ၁ သင်း ၃၀ ရှုံး&nbsp;&nbsp;(ထိုးငွေ ၅၀၀၀)',
+    '<b>5000 x2x2x2 + 80% - 30% = 50400</b>',
+    '<b>50400 - (15%) = 42840</b>',
+    '']}
+ ]
+};
+</script>
+<script src="shared.js?v=final"></script>
+<script>
+let mode='mix';
+let selections={};
+let singleSel=null;
+let lang=localStorage.getItem('ptt_lang')||'my';
+let teamLang=localStorage.getItem('ptt_teamlang')||'en';
+let lastPrices={};
+const T={
+ my:{username:'အသုံးပြုသူအမည်',password:'စကားဝှက်',login:'ဝင်မည်',testacct:'စမ်းသပ်အကောင့်',quick:'ptt0001 ဖြင့်ဝင်ရန်',balance:'လက်ကျန်ငွေ',points:'လက်ဆောင် ပွိုင့်များ',outstanding:'လောင်းထားသောငွေ',mix:'မောင်း',mixSub:'ပွဲများစွာ ပေါင်းလောင်းရန်',single:'ဘော်ဒီ/ဂိုးပေါင်း',singleSub:'တစ်ပွဲချင်း လောင်းရန်',activeBets:'လောင်းထားသောပွဲစဉ်များ',results:'ပွဲစဉ်ဟောင်းများ / ရလဒ်များ',wallet:'ငွေစာရင်း',rules:'စည်းကမ်းသတ်မှတ်ချက်များ',refresh:'Refresh',searchPh:'အသင်း / လိဂ် ရှာရန်',amount:'ပမာဏ',note:'မှတ်ချက်',request:'တောင်းဆိုမည်',reqCredit:'ယူနစ်တောင်းဆိုရန်',place:'လောင်းမည်',changePw:'စကားဝှက် ပြောင်းရန်',teamLang:'အသင်းအမည်',appLang:'ဘာသာစကားရွေးရန်',logout:'ထွက်ရန်',demo:'စမ်းသပ်ဗားရှင်း',backHist:'လောင်းမှတ်တမ်းသို့ ပြန်သွားမည်',betAmountPh:'လောင်းငွေ',allLeagues:'လိဂ်အားလုံး',oddsGuide:'ကြေးကြည့်နည်း',mixTitle:'မောင်း',singleTitle:'ဘော်ဒီ/ဂိုးပေါင်း',slogan:'စိတ်ချရွှင်ပျော် ဖိုးသူတော်',mainMenu:'ပင်မမီနူး',pwTitle:'စကားဝှက် ပြောင်းရန်',pwOld:'စကားဝှက်အဟောင်း',pwNew:'စကားဝှက်အသစ်',pwConfirm:'စကားဝှက်အသစ် (ထပ်မံ)',pwOldPh:'စကားဝှက်အဟောင်း ထည့်ပါ',pwNewPh:'စကားဝှက်အသစ် ထည့်ပါ',pwConfirmPh:'စကားဝှက်အသစ် ထပ်မံ ထည့်ပါ',pwSubmit:'ပြောင်းမည်',pwWrongOld:'စကားဝှက်အဟောင်း မှားနေပါသည်',pwShort:'စကားဝှက်အသစ်သည် အနည်းဆုံး ၈ လုံး ရှိရမည်',pwMismatch:'စကားဝှက်နှစ်ခု မတူပါ',pwDone:'စကားဝှက် ပြောင်းပြီးပါပြီ'},
+ en:{username:'Username',password:'Password',login:'Login',testacct:'Test account',quick:'Login as ptt0001',balance:'Balance',points:'Gift Points',outstanding:'Outstanding',mix:'Mix Parlay',mixSub:'Combine many matches',single:'HDP / OU',singleSub:'Single match',activeBets:'Active Bets',results:'Results',wallet:'Wallet',rules:'Rules',refresh:'Refresh',searchPh:'Search team / league',amount:'Amount',note:'Note',request:'Request',reqCredit:'Request Credit',place:'Place Bet',changePw:'Change Password',teamLang:'Team Language',appLang:'App Language',logout:'Logout',demo:'Demo version',backHist:'Back to Bet History',betAmountPh:'Bet Amount',allLeagues:'All Leagues',oddsGuide:'Odds Guide',mixTitle:'Mix Parlay',singleTitle:'HDP / OU',slogan:'Pho Thu Taw',mainMenu:'Main Menu',pwTitle:'Change Password',pwOld:'Old Password',pwNew:'New Password',pwConfirm:'Confirm New Password',pwOldPh:'Enter old password',pwNewPh:'Enter new password',pwConfirmPh:'Re-enter new password',pwSubmit:'Change Password',pwWrongOld:'Old password is incorrect',pwShort:'New password must be at least 8 characters',pwMismatch:'Passwords do not match',pwDone:'Password changed'}
+};
+function t(k){return (T[lang]&&T[lang][k])||k}
+function setLang(l){lang=l;localStorage.setItem('ptt_lang',l);applyLang();renderAll();}
+function applyLang(){ if(typeof renderLangPage==='function'){ try{renderLangPage();}catch(e){} }
+ if(curView==='odds'){ try{renderOddsGuide();}catch(e){} }
+ if(curView==='changepw'){ try{renderChangePw();}catch(e){} }
+ // UI language stays Myanmar always; lang variable only drives team names (teamLang).
+ document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=(T.my&&T.my[el.dataset.i18n])||el.textContent;});
+ document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=(T.my&&T.my[el.dataset.i18nPh])||el.placeholder;});
+ const ba=document.getElementById('betAmount'); if(ba) ba.placeholder=(T.my&&T.my.betAmountPh)||ba.placeholder;
+ const f1=document.getElementById('teamLangFlag'); if(f1) f1.textContent= teamLang==='en'?'🇬🇧 EN':'🇲🇲 MY';
+ const f2=document.getElementById('appLangFlag'); if(f2) f2.textContent='🇲🇲 🇬🇧';
+ const mh=document.getElementById('mixTitle'); if(mh) mh.textContent=(T.my&&T.my.mixTitle)||mh.textContent;
+ const sh=document.getElementById('singleTitle'); if(sh) sh.textContent=(T.my&&T.my.singleTitle)||sh.textContent;
+ const lt=document.getElementById('langTitle'); if(lt) lt.textContent=(T.my&&T.my.appLang)||lt.textContent;
+}
+function cycleTeamLang(){teamLang=teamLang==='en'?'my':'en';localStorage.setItem('ptt_teamlang',teamLang);applyLang();renderAll();}
+function teamName(m,side){
+ if(teamLang==='my') return side==='home'?(m.homeMy||m.home):(m.awayMy||m.away);
+ return side==='home'?m.home:m.away;
+}
+function fmtPrice(p){return (p>=0?'+':'')+p}
+function lineBadge(m){
+ const o=(m.odds===null||m.odds===undefined)?0:m.odds;
+ return (o===0?'= ':'')+(o>0? (o+' '):'')+fmtPrice(m.price);
+}
+function ouBadge(m){return m.goalTotal+' '+fmtPrice(m.goalTotalPrice)}
+function isStarted(m){
+ if(m.finished) return true;
+ if(m.startTime){ return Date.now() > new Date(m.startTime).getTime(); }
+ return false;
+}
+function openMatches(){
+ const src = (mode==='single' && DB._singleIds && DB._singleIds.length) ? DB._singleIds : (DB._allIds && DB._allIds.length ? DB._allIds : null);
+ return DB.matches.filter(m=>m.status==='open'&&!isStarted(m)&&(!src||src.includes(m.id)));
+}
+function quick(u,p){document.getElementById('loginUser').value=u;document.getElementById('loginPass').value=p;doLogin();}
+async function doLogin(){
+ const u=document.getElementById('loginUser').value.trim(), p=document.getElementById('loginPass').value;
+ const msg=document.getElementById('loginMsg');
+ async function tryRelogin(){
+   try{
+     const r=await fetch('/api/me',{headers:{Authorization:'Bearer '+window._pttToken}});
+     if(!r.ok) return false;
+     const me=await r.json();
+     if(!me||me.username!==u) return false;
+     DB.bets=(DB.bets||[]).filter(b=>b.user!==u).concat(me.bets||[]);
+     DB.wallet=(DB.wallet||[]).filter(w=>w.user!==u).concat(me.wallet||[]);
+     const lu=DB.users.find(x=>x.username===u);
+     if(lu){ lu.credit=me.credit; }
+     saveDB();
+     return true;
+   }catch(e){ return false; }
+ }
+ let user=null;
+ try{
+   const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});
+   const d=await r.json().catch(()=>null);
+   if(r.ok&&d&&d.token){
+     window._pttToken=d.token;
+     try{ localStorage.setItem('ptt_token',d.token); }catch(e){}
+     user=DB.users.find(x=>x.username===u);
+     if(!user){ user={id:Date.now(),username:u,pass:p,role:d.role||'user',credit:d.credit||0,agent:'-',points:0}; DB.users.push(user); }
+     else { user.pass=p; if(typeof d.credit==='number') user.credit=d.credit; if(d.role) user.role=d.role; }
+     user._fromServer=true;
+     await tryRelogin();
+     saveDB();
+   }
+ }catch(e){}
+ if(!user){
+   const lu=DB.users.find(x=>x.username===u&&x.pass===p);
+   if(!lu){msg.innerHTML='<div class="error">'+(lang==='my'?'အမည် သို့မဟုတ် စကားဝှက် မှားနေသည်':'Wrong username or password')+'</div>';return;}
+   user=lu;
+ }
+ if(user.role!=='user'){msg.innerHTML='<div class="error">'+(lang==='my'?'User အကောင့်ဖြင့်သာ ဝင်နိုင်ပါသည်။':'User account only. Use <a href="agent.html">Agent Web</a>.')+'</div>';return;}
+ setSession({username:u,role:'user'});
+ try{
+   const _rem=document.getElementById('rememberLogin');
+   if(_rem&&_rem.checked){ localStorage.setItem('ptt_saved_login',JSON.stringify({u:u,p:p})); }
+   else{ localStorage.removeItem('ptt_saved_login'); }
+ }catch(e){}
+ showApp();
+}
+
+function pushMyData(){
+ try{
+   const tk=window._pttToken||localStorage.getItem('ptt_token');
+   const cu=curUser(); if(!tk||!cu) return;
+   const payload={credit:cu.credit,bets:(DB.bets||[]).filter(b=>b.user===cu.username),wallet:(DB.wallet||[]).filter(w=>w.user===cu.username)};
+   fetch('/api/push',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify(payload)}).catch(()=>{});
+ }catch(e){}
+}
+
+function logout(){clearSession(); try{ localStorage.removeItem('ptt_saved_login'); localStorage.removeItem('ptt_token'); }catch(e){} window._pttToken=null; const _r2=document.getElementById('rememberLogin'); if(_r2)_r2.checked=false; location.reload();}
+(function(){
+ try{
+   const _saved=JSON.parse(localStorage.getItem('ptt_saved_login')||'null');
+   if(_saved&&_saved.u){
+     const _u=document.getElementById('loginUser'), _p=document.getElementById('loginPass');
+     if(_u) _u.value=_saved.u;
+     if(_p&&_saved.p) _p.value=_saved.p;
+     const _r=document.getElementById('rememberLogin'); if(_r) _r.checked=true;
+   }
+ }catch(e){}
+})();
+function renderChangePw(){
+ const box=document.getElementById('changePwContent'); if(!box) return;
+ box.innerHTML = `
+ <div style="text-align:center;font-size:34px;margin:6px 0 2px">🔒</div>
+ <h2 style="text-align:center;margin:0 0 4px" data-i18n="pwTitle">${t('pwTitle')}</h2>
+ <p class="muted" style="text-align:center;margin:0 0 8px">${lang==='my'?'စကားဝှက်အဟောင်းကို ထည့်ပါ၊ ပြီးနောက် စကားဝှက်အသစ်ကို နှစ်ကြိမ် ထည့်ပါ။':'Enter your old password, then type the new password twice.'}</p>
+ <label data-i18n="pwOld">${t('pwOld')}</label><input id="pwOld" type="password" data-i18n-ph="pwOldPh" placeholder="${t('pwOldPh')}" autocomplete="current-password">
+ <label data-i18n="pwNew">${t('pwNew')}</label><input id="pwNew" type="password" data-i18n-ph="pwNewPh" placeholder="${t('pwNewPh')}" autocomplete="new-password">
+ <label data-i18n="pwConfirm">${t('pwConfirm')}</label><input id="pwConfirm" type="password" data-i18n-ph="pwConfirmPh" placeholder="${t('pwConfirmPh')}" autocomplete="new-password">
+ <div id="pwMsg" style="margin-top:10px"></div>
+ <button class="btnRed" style="width:100%;margin-top:16px" onclick="submitChangePw()" data-i18n="pwSubmit">${t('pwSubmit')}</button>`;
+ applyLang();
+}
+function submitChangePw(){
+ const c=curUser(); const msg=document.getElementById('pwMsg');
+ const oldp=document.getElementById('pwOld').value, np=document.getElementById('pwNew').value, cf=document.getElementById('pwConfirm').value;
+ function err(k){ msg.innerHTML='<div class="error">'+t(k)+'</div>'; }
+ if(!oldp||oldp!==c.pass){ err('pwWrongOld'); return; }
+ if(!np||np.length<8){ err('pwShort'); return; }
+ if(np!==cf){ err('pwMismatch'); return; }
+ c.pass=np; saveDB();
+ msg.innerHTML='<div class="success">'+t('pwDone')+'</div>';
+ document.getElementById('pwOld').value=''; document.getElementById('pwNew').value=''; document.getElementById('pwConfirm').value='';
+}
+function toggleDrawer(open){document.getElementById('drawer').classList.toggle('open',!!open);}
+function showApp(){
+ document.body.classList.remove('login-mode');
+ document.getElementById('loginView').classList.add('hidden');
+ document.getElementById('appView').classList.remove('hidden');
+ document.getElementById('bottomBar').classList.remove('hidden');
+ const c=curUser();
+ var _hu=document.getElementById('helloUser'); if(_hu) _hu.textContent=c.username;
+ document.getElementById('drawerUser').textContent=c.username;
+ document.getElementById('drawerRole').textContent='Username: '+c.username;
+ document.getElementById('rulesContent').innerHTML=RULES_HTML;
+ buildLeagueOptions(); applyLang();
+ trapInitialHistory();
+ curView='home'; navStack=['home']; showView('home');
+ setupPickDelegation();
+ restoreDraft();
+ try{ const _ba=document.getElementById('betAmount'); if(_ba&&!_ba._draftBound){ _ba._draftBound=true; _ba.addEventListener('input',function(){ saveDraft(); }); } }catch(e){}
+ try{ document.addEventListener('visibilitychange',function(){ if(document.hidden) saveDraft(); }); window.addEventListener('beforeunload',function(){ saveDraft(); }); }catch(e){}
+ try{ window._pttToken=window._pttToken||localStorage.getItem('ptt_token'); }catch(e){}
+ sync555(true);
+ startApi();
+}
+const TOP_LEAGUES=["Premier League","La Liga","Serie A","Bundesliga","Ligue 1","Champions League","Europa League","USA Major League Soccer","Argentine Division 1","Liga Portugal 1","Switzerland Super League","German Bundesliga 2","Italy Serie A"];
+function buildLeagueOptions(){
+ const present=[...new Set(DB.matches.map(m=>m.league))];
+ const ordered=[...TOP_LEAGUES, ...present.filter(l=>!TOP_LEAGUES.includes(l)).sort()];
+ const opts='<option value="">'+(lang==='my'?'လိဂ်အားလုံး':'All Leagues')+'</option>'+ordered.map(l=>`<option>${l}</option>`).join('');
+ const curMix=document.getElementById('leagueMix')?.value||'', curS=document.getElementById('leagueSingle')?.value||'';
+ [['leagueMix',curMix],['leagueSingle',curS]].forEach(([id,val])=>{ const el=document.getElementById(id); if(el){ const keep=val; el.innerHTML=opts; if(keep) el.value=keep; }});
+}
+let navStack=['home'];
+let curView='home';
+let _histDepth=1;
+let _trapSeq=0;
+function showView(v){
+ if(v==='home'||v==='mainmenu'){
+   selections={}; singleSel=null;
+   try{ sessionStorage.removeItem('ptt_draft'); }catch(e){}
+   const _ba=document.getElementById('betAmount'); if(_ba) _ba.value='';
+ }
+ document.getElementById('view-home').classList.toggle('hidden',v!=='home');
+ ['mix','single','detail','history','results','wallet','rules','receipt','odds','lang','mainmenu','changepw'].forEach(x=>{
+   const el=document.getElementById('view-'+x); if(el) el.classList.toggle('hidden',x!==v);
+ });
+ if(v==='mix'){mode='mix'; restoreDraft(); pruneSelections(); renderMix();}
+ if(v==='single'){mode='single'; restoreDraft(); pruneSelections(); renderSingle();}
+ if(v==='odds') renderOddsGuide();
+ if(v==='lang') renderLangPage();
+ if(v==='changepw') renderChangePw();
+ if(v==='mainmenu'){ go('home', true); return; }
+ if(v==='history') renderHistory();
+ if(v==='results') renderResults();
+ if(v==='wallet'){renderWallet(); renderKPIs();}
+ updateSlip();
+ const bb2=document.getElementById('bottomBar');
+ if(bb2) bb2.classList.toggle('hidden', !(v==='mix'||v==='single'));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+let _navSeq=0;
+function _pushView(v){
+ try{ _navSeq++; history.pushState({view:v,seq:_navSeq},'', '#'+v); }catch(e){}
+}
+function go(v, replace){
+ if(v==='mainmenu'){ go('home', replace); return; }
+ if(v===curView){ showView(v); return; }
+ if(replace){ navStack[navStack.length-1]=v; try{ _navSeq++; history.replaceState({view:v,seq:_navSeq},'', '#'+v); }catch(e){} }
+ else { _pushView(v); navStack.push(v); }
+ curView=v;
+ showView(v);
+}
+function goBack(){
+ try{ history.back(); }catch(e){
+   if(navStack.length>1){ navStack.pop(); const prev=navStack[navStack.length-1]||'home'; curView=prev; showView(prev); }
+ }
+}
+window.addEventListener('popstate', function(e){
+ if(navStack.length>1) navStack.pop();
+ const prev=navStack[navStack.length-1]||'home';
+ curView=prev;
+ showView(prev);
+ if(prev==='home' && curView==='home' && navStack.length===1){
+   try{ _navSeq++; history.pushState({view:'home',seq:_navSeq},'', '#home'); }catch(err){}
+ }
+});
+function trapInitialHistory(){
+ if(window._trapInit) return; window._trapInit=true;
+ try{
+   _navSeq++; history.replaceState({view:'home',seq:_navSeq},'', '#home');
+   _navSeq++; history.pushState({view:'home',seq:_navSeq},'', '#home');
+ }catch(e){ try{ location.hash='home'; }catch(e2){} }
+}
+function setupPickDelegation(){
+ if(document._pickDelegated) return; document._pickDelegated=true;
+ document.addEventListener('click', function(ev){
+   const btn=ev.target.closest?ev.target.closest('[data-pick]'):null; if(!btn) return;
+   const parts=btn.dataset.pick.split(':'); const mid=parseInt(parts[0],10), tp=parts[1];
+   if(mid&&tp){ pick(mid,tp); }
+ });
+}
+
+function renderLangPage(){
+ const box=document.getElementById('langList'); if(!box) return;
+ const curT=teamLang;
+ box.innerHTML = `
+  <div class="muted" style="margin:0 2px 10px">အသင်းနာမည် ဘာသာစကား</div>
+  <button class="ditem" onclick="setTeamLang('my');goBack()" style="border:1px solid var(--line);border-radius:14px;margin-bottom:10px"><span style="font-size:22px">🇲🇲</span><span>မြန်မာ အသင်းနာမည်</span><span class="arw">${curT==='my'?'✓':''}</span></button>
+  <button class="ditem" onclick="setTeamLang('en');goBack()" style="border:1px solid var(--line);border-radius:14px"><span style="font-size:22px">🇬🇧</span><span>English အသင်းနာမည်</span><span class="arw">${curT==='en'?'✓':''}</span></button>`;
+}
+function setTeamLang(l){ teamLang=l; localStorage.setItem('ptt_teamlang',l); applyLang(); renderAll(); }
+function renderMainMenu(){
+ const box=document.getElementById('mainMenuContent'); if(!box) return;
+ const rows=[
+   {icon:'⚽',label:(lang==='my'?'ပင်မမီနူး':'Main Menu'),flag:'',fn:"go('home')"},
+   {icon:'🏆',label:t('single'),fn:"go('single')"},
+   {icon:'📜',label:t('rules'),fn:"openRules()"},
+   {icon:'🧮',label:t('oddsGuide'),fn:"go('odds')"},
+   {icon:'🌐',label:t('appLang'),flag:'🇲🇲 🇬🇧',fn:"go('lang')"},
+   {icon:'🇲🇲/🇬🇧',label:teamLang==='en'?'Team Names: English':'Team Names: Myanmar',fn:"cycleTeamLang()"},
+ ];
+ box.innerHTML='<h2>'+(lang==='my'?'ပင်မမီနူး':'Main Menu')+'</h2>'+rows.map(r=>`<button class="ditem" style="border-bottom:1px solid var(--line)" onclick="${r.fn}"><span style="font-size:18px">${r.icon}</span><span>${r.label}</span>${r.flag?`<span class="flag">${r.flag}</span>`:''}<span class="arw">›</span></button>`).join('');
+}
+function openRules(){go('rules');toggleDrawer(false);}
+let _draftRestored=false;
+function saveDraft(){
+ if(window._confirmArmed){ try{ resetConfirm(); }catch(e){} }
+ try{
+   sessionStorage.setItem('ptt_draft', JSON.stringify({
+     mode: mode,
+     selections: selections,
+     singleSel: singleSel,
+     amount: (document.getElementById('betAmount')?document.getElementById('betAmount').value:''),
+     leagueMix: (document.getElementById('leagueMix')?document.getElementById('leagueMix').value:''),
+     leagueSingle: (document.getElementById('leagueSingle')?document.getElementById('leagueSingle').value:''),
+     savedAt: Date.now()
+   }));
+ }catch(e){}
+}
+function restoreDraft(){
+ _draftRestored=true;
+ try{
+   const raw=sessionStorage.getItem('ptt_draft'); if(!raw) return;
+   const d=JSON.parse(raw); if(!d) return;
+   if(d.selections && Object.keys(d.selections).length) selections=d.selections;
+   if(d.singleSel) singleSel=d.singleSel;
+   if(d.amount){ const a=document.getElementById('betAmount'); if(a) a.value=d.amount; }
+   if(d.leagueMix){ const lm=document.getElementById('leagueMix'); if(lm) lm.value=d.leagueMix; }
+   if(d.leagueSingle){ const ls=document.getElementById('leagueSingle'); if(ls) ls.value=d.leagueSingle; }
+   if(d.mode && (d.mode==='mix'||d.mode==='single')) mode=d.mode;
+ }catch(e){}
+}
+function clearDraft(){
+ try{ sessionStorage.removeItem('ptt_draft'); }catch(e){}
+}
+function pruneSelections(){
+ const openIds=new Set(openMatches().map(m=>m.id));
+ Object.keys(selections).forEach(id=>{if(!openIds.has(+id)) delete selections[id];});
+ if(singleSel&&!openIds.has(singleSel.matchId)) singleSel=null;
+}
+function renderKPIs(){
+ const c=curUser(); if(!c) return;
+ document.getElementById('kBalance').textContent=fmt(c.credit)+' Ks';
+}
+function filtered(searchId,leagueId){
+ const q=(document.getElementById(searchId)?.value||'').toLowerCase();
+ const lg=document.getElementById(leagueId)?.value||'';
+ return openMatches().filter(m=>(!lg||m.league===lg)&&(!q||(m.home+m.homeMy+m.away+m.awayMy+m.league).toLowerCase().includes(q)));
+}
+function flashClass(key){
+ if(lastPrices[key]===undefined) return '';
+ return ' flash';
+}
+function mixCard(m){
+ const sel=selections[m.id];
+ const upBadge=lineBadge(m);
+ const ouB=ouBadge(m);
+ const cell=(type,label,badge)=>`<button type="button" class="mcell${sel&&sel.type===type?' sel':''}" data-pick="${m.id}:${type}"><span class="cellName">${label}</span>${badge?`<span class="oddsTxt">${badge}</span>`:''}</button>`;
+ return `<div class="leagueHead"><span class="star">★</span><span>${m.league}</span>${m.big?'<span class="bigPill">ပွဲကြီး</span>':''}</div><div class="mbox${m.big?' bigMatch':''}"><div class="mtime">ပွဲချိန် : ${m.time}</div><div class="mgrid">${cell('home',teamName(m,'home'),m.homeUpper?upBadge:'')}${cell('away',teamName(m,'away'),m.homeUpper?'':upBadge)}</div><div class="mou">${cell('over','Over','')}<span class="mouBadge">${ouB}</span>${cell('under','Under','')}</div></div>`;
+}
+function pickShort(p){
+ if(p.group==='ou') return p.type==='over'?'ဂိုးပေါ်':'ဂိုးအောက်';
+ return p.label||'';
+}
+function singleCard(m){
+ const sel=(singleSel&&singleSel.matchId===m.id)?singleSel:null;
+ const effP=m._singlePrice!==undefined?m._singlePrice:m.price; const effO=m._singleOdds!==undefined?m._singleOdds:m.odds; const effGTp=m._singleGoalTotalPrice!==undefined?m._singleGoalTotalPrice:m.goalTotalPrice; const effGT=m._singleGoalTotal!==undefined?m._singleGoalTotal:m.goalTotal;
+ const isEq=(effO===0||effO===undefined||effO===null);
+ const upBadge=isEq?('= '+fmtPrice(effP)):(effO+' '+fmtPrice(effP));
+ const ouB=effGT+' '+fmtPrice(effGTp);
+ const isBig=(m._singleBig!==undefined?m._singleBig:m.big);
+ const hName=teamName(m,'home');
+ const aName=teamName(m,'away');
+ const hOdds=m.homeUpper?upBadge:'';
+ const aOdds=m.homeUpper?'':upBadge;
+ const cell=(type,label,odds)=>`<button type="button" class="scell${sel&&sel.type===type?' sel':''}" data-pick="${m.id}:${type}"><span class="sname">${label}</span>${odds?`<span class="sodds">${odds}</span>`:''}</button>`;
+ return `<div class="sbox${isBig?' bigMatch':''}"><div class="sleagueStrip"><span class="star">★</span><span>${m.league}</span>${isBig?'<span class="bigPill">ပွဲကြီး</span>':''}</div><div class="stimeStrip">ပွဲချိန် : ${m.time}</div><div class="srow">${cell('home',hName,hOdds)}${cell('away',aName,aOdds)}</div><div class="sou">${cell('over','Over','')}<span class="souBadge">${ouB}</span>${cell('under','Under','')}</div></div>`;
+}
+let bigFirstMix=true;
+let bigFirstSingle=true;
+function isBigMatchForMode(m,md){
+ if(md==='single'&&(m._singleBig!==undefined)) return !!m._singleBig;
+ return !!m.big;
+}
+function syncBigToggleBtns(){ bigFirstMix=true; bigFirstSingle=true; }
+function toggleBigFirst(md){ bigFirstMix=true; bigFirstSingle=true; if(md==='mix') renderMix(); else renderSingle(); }
+function sortBigFirst(list,md){
+ return list.slice().sort((a,b)=>{
+   const ba=isBigMatchForMode(a,md)?0:1, bb=isBigMatchForMode(b,md)?0:1;
+   if(ba!==bb) return ba-bb;
+   const sa=(a.startTime||''), sb=(b.startTime||'');
+   return sa<sb?-1:(sa>sb?1:0);
+ });
+}
+function renderBigSection(list,md,cardFn){
+ // Group by big/small with section headers when big-first is on; otherwise plain list.
+ const bigs=list.filter(m=>isBigMatchForMode(m,md));
+ const smalls=list.filter(m=>!isBigMatchForMode(m,md));
+ if(!bigs.length||!smalls.length) return (bigs.concat(smalls)).map(cardFn).join('');
+ let h='';
+ h+='<div class="bigSectionHead"><span>🏆 ပွဲကြီး ('+bigs.length+' ပွဲ)</span><span class="bar"></span></div>'+bigs.map(cardFn).join('');
+ h+='<div class="bigSectionHead"><span>ပွဲသေး ('+smalls.length+' ပွဲ)</span><span class="bar"></span></div>'+smalls.map(cardFn).join('');
+ return h;
+}
+function renderMix(){
+ const box=document.getElementById('matchesMix'); if(!box) return;
+ const list=filtered('searchMix','leagueMix');
+ if(!list.length){ box.innerHTML='<p class="muted">ပွဲစဉ်များ မရှိသေးပါ</p>'; }
+ else if(bigFirstMix){ box.innerHTML=renderBigSection(sortBigFirst(list,'mix'),'mix',mixCard); }
+ else { box.innerHTML=list.map(mixCard).join(''); }
+ syncBigToggleBtns();
+ updateSlip();
+}
+function renderSingle(){
+ const box=document.getElementById('matchesSingle'); if(!box) return;
+ const list=filtered('searchSingle','leagueSingle');
+ if(!list.length){ box.innerHTML='<p class="muted">ပွဲစဉ်များ မရှိသေးပါ</p>'; }
+ else if(bigFirstSingle){ box.innerHTML=renderBigSection(sortBigFirst(list,'single'),'single',singleCard); }
+ else { box.innerHTML=list.map(singleCard).join(''); }
+ syncBigToggleBtns();
+ updateSlip();
+}
+function pick(matchId,type){
+ const m=DB.matches.find(x=>x.id===matchId); if(!m||isStarted(m)) return;
+ const isSingleMode=(mode==='single');
+ const cPrice = isSingleMode&&m._singlePrice!==undefined ? m._singlePrice : m.price;
+ const cOdds  = isSingleMode&&m._singleOdds!==undefined  ? m._singleOdds  : m.odds;
+ const cGt    = isSingleMode&&m._singleGoalTotal!==undefined ? m._singleGoalTotal : m.goalTotal;
+ const cGtP   = isSingleMode&&m._singleGoalTotalPrice!==undefined ? m._singleGoalTotalPrice : m.goalTotalPrice;
+ const cBig   = isSingleMode&&m._singleBig!==undefined ? m._singleBig : m.big;
+ let price,label;
+ if(type==='home'){price=m.homeUpper?cPrice:decToHk(hkToDec(cPrice)); label=teamName(m,'home');}
+ if(type==='away'){price=m.homeUpper?decToHk(hkToDec(cPrice)):cPrice; label=teamName(m,'away');}
+ if(type==='over'){price=cGtP; label='Over '+cGt;}
+ if(type==='under'){price=decToHk(hkToDec(cGtP)); label='Under '+cGt;}
+ const odd=+hkToDec(price).toFixed(4);
+ const badgeText = (type==='over'||type==='under')
+   ? (cGt+' '+fmtPrice(cGtP))
+   : (((cOdds===0||cOdds===undefined||cOdds===null)?'= ':cOdds+' ')+fmtPrice(cPrice));
+ const isBig=(m.big===true);
+ if(mode==='mix'){
+   if(selections[matchId]&&selections[matchId].type===type) delete selections[matchId];
+   else selections[matchId]={matchId,type,label,odd,price,badgeText,big:cBig?'big':'small',group:(type==='over'||type==='under')?'ou':'hdp',league:m.league,home:m.home,away:m.away,homeMy:m.homeMy,awayMy:m.awayMy,time:m.time,line:cOdds,goalTotal:cGt,canonPrice:cPrice,canonGtP:cGtP,homeUpper:m.homeUpper,badgeSide:(m.homeUpper?'home':'away'),badgeSideVerified:true};
+   saveDraft(); renderMix();
+ } else {
+   if(singleSel&&singleSel.matchId===matchId&&singleSel.type===type) singleSel=null;
+   else singleSel={matchId,type,label,odd,price,badgeText,big:cBig?'big':'small',group:(type==='over'||type==='under')?'ou':'hdp',league:m.league,home:m.home,away:m.away,homeMy:m.homeMy,awayMy:m.awayMy,time:m.time,line:cOdds,goalTotal:cGt,canonPrice:cPrice,canonGtP:cGtP,homeUpper:m.homeUpper,badgeSide:(m.homeUpper?'home':'away'),badgeSideVerified:true};
+   saveDraft(); renderSingle();
+ }
+}
+function calcMixOdds(){
+ const picks=Object.values(selections);
+ if(!picks.length) return {count:0,combined:0,commissionRate:0,net:0};
+ const combined=picks.reduce((s,p)=>s*p.odd,1);
+ const rate=0.15;
+ return {count:picks.length,combined,commissionRate:rate,net:combined*(1-rate)};
+}
+function updateSlip(){
+ const info=document.getElementById('slipInfo'), sum=document.getElementById('slipSummary');
+ if(!info) return;
+ renderKPIs();
+ if(document.getElementById('appView').classList.contains('hidden')){
+   if(mode==='single'&&singleSel){ info.innerHTML='ဘော်ဒီ/ဂိုးပေါင်း'; const rate=singleSel.big==='big'?0.05:0.03; sum.innerHTML=`${singleSel.label} (${badgeForPick(singleSel)}) • အကောက် ${Math.round(rate*100)}%`; }
+   else if(mode==='mix'){ const c0=calcMixOdds(); info.innerHTML='မောင်း: '+c0.count; sum.innerHTML=c0.count?('အကောက် '+Math.round(c0.commissionRate*100)+'%'+(c0.count<2?' • အနည်းဆုံး ၂ ပွဲ လိုပါသည်':'')):'ပွဲများကို ရွေးပါ (အနည်းဆုံး ၂ ပွဲ)'; }
+   return;
+ }
+ if(mode==='mix'){
+   const c=calcMixOdds();
+   info.innerHTML='မောင်း: '+c.count+'/2';
+   sum.innerHTML=c.count?('အကောက် '+Math.round(c.commissionRate*100)+'%'+(c.count<2?' • အနည်းဆုံး ၂ ပွဲ လိုပါသည်':'')):'ပွဲများကို ရွေးပါ (အနည်းဆုံး ၂ ပွဲ)';
+ } else {
+   info.innerHTML= singleSel?'ဘော်ဒီ/ဂိုးပေါင်း':'ဘော်ဒီ/ဂိုးပေါင်း: 0';
+   if(singleSel){
+     const rate=singleSel.big==='big'?0.05:0.03;
+     sum.innerHTML=`${singleSel.label} (${badgeForPick(singleSel)}) • အကောက် ${Math.round(rate*100)}%`;
+   } else sum.textContent='ပွဲတစ်ခုကို ရွေးပါ';
+ }
+}
+function showSlipError(msg,focusAmt){
+ const sum=document.getElementById('slipSummary');
+ const info=document.getElementById('slipInfo');
+ if(sum){ sum.innerHTML='<span class="slipErr">⚠ '+msg+'</span>'; sum.classList.add('slipErr'); }
+ const bar=document.getElementById('bottomBar');
+ if(bar){ bar.classList.remove('shake'); void bar.offsetWidth; bar.classList.add('shake'); }
+ if(window._slipErrTimer) clearTimeout(window._slipErrTimer);
+ window._slipErrTimer=setTimeout(()=>{ if(sum) sum.classList.remove('slipErr'); updateSlip(); }, 5000);
+ if(focusAmt){ const amtEl=document.getElementById('betAmount'); if(amtEl){ amtEl.focus(); amtEl.scrollIntoView({block:'nearest'}); } }
+}
+function priceChangesFor(picks,betMode){
+ const out=[];
+ (picks||[]).forEach(p=>{
+   const m=(DB.matches||[]).find(x=>x.id===p.matchId); if(!m) return;
+   const isS=(betMode==='single');
+   let cur,old;
+   if(p.group==='ou'){ cur=isS&&m._singleGoalTotalPrice!==undefined?m._singleGoalTotalPrice:m.goalTotalPrice; old=p.canonGtP; }
+   else { cur=isS&&m._singlePrice!==undefined?m._singlePrice:m.price; old=p.canonPrice; }
+   if(old===undefined||old===null||cur===undefined||cur===null) return;
+   if(Number(cur)!==Number(old)){
+     const clone=Object.assign({},p);
+     if(p.group==='ou') clone.canonGtP=cur; else clone.canonPrice=cur;
+     clone.badgeText=null;
+     out.push(pickDisplayName(p)+' ('+badgeForPick(p)+' \u2192 '+badgeForPick(clone)+')');
+   }
+ });
+ return out;
+}
+function confirmBetStep(betMode,picks,amt){
+ const bar=document.getElementById('confirmBar'), txt=document.getElementById('confirmText'), yes=document.getElementById('confirmYesBtn');
+ if(!window._confirmArmed){
+   window._confirmArmed=true;
+   let label;
+   if(betMode==='mix') label='မောင်း '+picks.length+' ပွဲ \u2022 '+fmt(amt)+' Ks';
+   else { const p=picks[0]; label='ဘော်ဒီ/ဂိုးပေါင်း \u2022 '+p.label+' ('+badgeForPick(p)+') \u2022 '+fmt(amt)+' Ks'; }
+   if(yes) yes.textContent='ဟုတ်ကဲ့ လောင်းမည်';
+   if(txt) txt.textContent=label+' လောင်းမည် \u2014 သေချာပါသလား?';
+   if(bar) bar.classList.remove('hidden');
+   if(window._confirmTimer) clearTimeout(window._confirmTimer);
+   window._confirmTimer=setTimeout(function(){ resetConfirm(); }, 30000);
+   try{ showToast('လောင်းမည် သေချာပါသလား?'); }catch(e){}
+   return false;
+ }
+ resetConfirm();
+ return true;
+}
+function resetConfirm(){
+ window._confirmArmed=false;
+ if(window._confirmTimer){ clearTimeout(window._confirmTimer); window._confirmTimer=null; }
+ const bar=document.getElementById('confirmBar'); if(bar) bar.classList.add('hidden');
+ const yes=document.getElementById('confirmYesBtn'); if(yes) yes.textContent='ဟုတ်ကဲ့ လောင်းမည်';
+ try{ updateSlip(); }catch(e){}
+}
+function setAmt(v){
+ const el=document.getElementById('betAmount'); if(!el) return;
+ el.value=v;
+ el.dispatchEvent(new Event('input',{bubbles:true}));
+}
+function setAmtMax(){
+ const u=curUser(); if(!u) return;
+ setAmt(Math.floor(Number(u.credit)||0));
+}
+function placeBet(){
+ const c=curUser(); if(!c) return;
+ const amt=parseInt(document.getElementById('betAmount').value);
+ if(mode==='mix'){
+   const picks=Object.values(selections);
+   if(picks.length<2){showSlipError('မောင်း အနည်းဆုံး ၂ ပွဲ ရွေးပါ — နောက်ထပ် '+(2-picks.length)+' ပွဲ ရွေးပါ'); window.scrollTo({top:0,behavior:'smooth'}); return;}
+   if(picks.length>11){showSlipError('အများဆုံး ၁၁ ပွဲသာ ရွေးလို့ရပါသည်'); return;}
+   if(!amt||amt<500){showSlipError('လောင်းငွေ အနည်းဆုံး 500 Ks ထည့်ပါ',true); return;}
+   if(c.credit<amt){showSlipError('လက်ကျန်ငွေ မလောက်ပါ ('+fmt(c.credit)+' Ks ပဲ ရှိသည်)',true); return;}
+   if(!confirmBetStep('mix',picks,amt)) return;
+   const calc=calcMixOdds();
+   c.credit-=amt;
+   const bet={id:Date.now(),user:c.username,mode:'mix',date:nowStr(),amount:amt,status:'pending',picks:picks.map(p=>({...p})),combinedOdd:+calc.combined.toFixed(4),commissionRate:calc.commissionRate,netOdd:+calc.net.toFixed(4)};
+   DB.bets.unshift(bet);
+   DB.wallet.unshift({id:Date.now()+1,user:c.username,by:c.username,amount:-amt,type:'bet',note:'မောင်း #'+bet.id,date:nowStr()});
+   selections={}; document.getElementById('betAmount').value='';
+   saveDB(); pushMyData(); clearDraft(); showSuccess(bet);
+ } else {
+   if(!singleSel){showSlipError('ပွဲတစ်ခုကို အရင် ရွေးပါ — ဘော်ဒီ (သို့မဟုတ်) Over/Under ကို နှိပ်ပါ'); window.scrollTo({top:0,behavior:'smooth'}); return;}
+   if(!amt||amt<1000){showSlipError('လောင်းငွေ အနည်းဆုံး 1000 Ks ထည့်ပါ',true); return;}
+   if(amt>500000){showSlipError('အများဆုံး 500,000 Ks သာ လောင်းနိုင်ပါသည်',true); return;}
+   if(c.credit<amt){showSlipError('လက်ကျန်ငွေ မလောက်ပါ ('+fmt(c.credit)+' Ks ပဲ ရှိသည်)',true); return;}
+   if(!confirmBetStep('single',[singleSel],amt)) return;
+   const rate=singleSel.big==='big'?0.05:0.03;
+   c.credit-=amt;
+   const bet={id:Date.now(),user:c.username,mode:'single',date:nowStr(),amount:amt,status:'pending',picks:[{...singleSel}],combinedOdd:+singleSel.odd.toFixed(4),commissionRate:rate,netOdd:+(singleSel.odd*(1-rate)).toFixed(4)};
+   DB.bets.unshift(bet);
+   DB.wallet.unshift({id:Date.now()+1,user:c.username,by:c.username,amount:-amt,type:'bet',note:'ဘော်ဒီ/ဂိုးပေါင်း #'+bet.id,date:nowStr()});
+   singleSel=null; document.getElementById('betAmount').value='';
+   saveDB(); pushMyData(); clearDraft(); showSuccess(bet);
+ }
+}
+
+function badgeForPick(p){
+ const parseBadgePrice=(s)=>{ if(!s) return null; const m=String(s).trim().match(/([+-]?\d+)\s*$/); return m?parseInt(m[1],10):null; };
+ const parseBadgeLine=(s)=>{ if(!s) return null; const tt=String(s).trim(); if(tt.startsWith('=')) return 0; const m=tt.match(/^(-?\d+)\s+/); return m?parseInt(m[1],10):null; };
+ const plausible=(v)=> v!==null&&v!==undefined&&isFinite(v)&&v>=-100&&v<=100;
+ const invComp=(P)=>{ if(!P||!isFinite(P)) return null; const c=Math.round(-10000/P); return plausible(c)?c:null; };
+ const isOU=(p.group==='ou');
+ const canonSide=isOU?'over':((p.badgeSide==='home'||p.badgeSide==='away')?p.badgeSide:(p.homeUpper===true?'home':'away'));
+ const isCanonPick=(p.type===canonSide);
+ const canonField=isOU?p.canonGtP:p.canonPrice;
+ let C=null;
+ if(plausible(canonField)) C=canonField;
+ else{
+   const bp=parseBadgePrice(p.badgeText);
+   if(plausible(bp)) C=bp;
+   else if(isFinite(p.price)){
+     const inv=invComp(p.price);
+     if(plausible(p.price)&&!isCanonPick) C=inv||p.price;
+     else if(plausible(p.price)&&isCanonPick) C=p.price;
+     else C=inv;
+   }
+ }
+ if(C===null||C===undefined||!isFinite(C)) return p.badgeText||fmtPrice(p.price||0);
+ if(isOU){
+   const gt=(p.goalTotal!==undefined&&p.goalTotal!==null)?p.goalTotal:(parseBadgeLine(p.badgeText)||'');
+   return gt+' '+fmtPrice(C);
+ }
+ let line=(p.line!==undefined&&p.line!==null&&isFinite(p.line))?p.line:parseBadgeLine(p.badgeText);
+ if(line===null||line===undefined) line=0;
+ if(line===0) return '= '+fmtPrice(C);
+ return line+' '+fmtPrice(C);
+}
+function pickDisplayName(p){
+ if(p.group==='ou') return p.type==='over'?'ဂိုးပေါ်':'ဂိုးအောက်';
+ const hn=teamLang==='my'?(p.homeMy||p.home):p.home;
+ const an=teamLang==='my'?(p.awayMy||p.away):p.away;
+ return p.type==='home'?hn:(p.type==='away'?an:(p.label||''));
+}
+function potentialPayout(b){
+ if(!b) return 0;
+ const net=b.netOdd||b.combinedOdd||0;
+ return Math.round((b.amount||0)*net);
+}
+
+function settledAmount(b){
+ const net=Number(b.netOdd!==undefined&&b.netOdd!==null?b.netOdd:b.combinedOdd)||0;
+ return Math.round((Number(b.amount)||0)*net);
+}
+function parseScoreStr(s){
+ if(!s) return null;
+ const m=String(s).trim().match(/^(\d+)\s*-\s*(\d+)$/);
+ return m?{h:parseInt(m[1],10),a:parseInt(m[2],10)}:null;
+}
+function matchScores(m){
+ if(!m) return null;
+ const rs=parseScoreStr(m.result||'');
+ if(rs) return rs;
+ if(m.finished){
+   const h=Number(m.homeScore), a=Number(m.awayScore);
+   if(Number.isFinite(h)&&Number.isFinite(a)&&m.homeScore!==undefined&&m.homeScore!==null&&m.homeScore!==''&&m.awayScore!==undefined&&m.awayScore!==null&&m.awayScore!=='') return {h:h,a:a};
+ }
+ return null;
+}
+function parseLineSteps(line){
+ // legacy line stored as small int steps (0,1,2...). Goal units = steps/2.
+ if(line===undefined||line===null||line===''||!isFinite(Number(line))) return 0;
+ return Number(line)/2;
+}
+function legResult(m,p){
+ // returns 'win' | 'loss' | 'push' | 'void' | 'pending' (must agree with evalFinishedLeg)
+ if(m && (m.status === 'closed' || m.status === 'cancelled') && !m.result){
+   return 'void';
+ }
+ const sc=m?matchScores(m):null;
+ if(!sc) return 'pending';
+ const hs=sc.h, as=sc.a;
+ if(p.group==='ou'){
+   const gt=Number(p.goalTotal!==undefined&&p.goalTotal!==null?p.goalTotal:parseBadgeLineSafe(p));
+   if(!isFinite(gt)) return 'pending';
+   const tot=hs+as;
+   const margin = (p.type==='over') ? (tot-gt) : (gt-tot);
+   if(Math.abs(margin)<1e-9){
+     const _canonOU2 = canonBadgePrice(p);
+     const _pickedPlaOU2 = (p.type==='over') ? _canonOU2 : -_canonOU2;
+     return _pickedPlaOU2>0?'win':(_pickedPlaOU2<0?'loss':'push');
+   }
+   return margin>0?'win':'loss';
+ }
+ const _hm=hdpMarginGoals(m,p);
+ if(!_hm) return 'pending';
+ if(Math.abs(_hm.margin)<1e-9){
+   const _pickedPla2 = pickPlaPrice(p, _hm.pickedIsGiving);
+   return _pickedPla2>0?'win':(_pickedPla2<0?'loss':'push');
+ }
+ return _hm.margin>0?'win':'loss';
+}
+function parseBadgeLineSafe(p){
+ if(!p||!p.badgeText) return null;
+ const tt=String(p.badgeText).trim();
+ const m=tt.match(/^(-?\d+)\s+/);
+ return m?parseInt(m[1],10):null;
+}
+function pickDisplayLine(p){
+ if(!p) return 0;
+ if(p.line!==undefined&&p.line!==null&&isFinite(Number(p.line))) return Number(p.line);
+ const bd=parseBadgeLineSafe(p);
+ return bd===null||bd===undefined?0:bd;
+}
+function pickBadgeSide(p){
+ if(!p||p.group==='ou') return null;
+ if(p.badgeSide==='home'||p.badgeSide==='away') return p.badgeSide;
+ return p.homeUpper ? 'home' : 'away';
+}
+function pickBadgeSideForMatch(m,p,isExactCover,hs,as){
+ // Giving side = side the badge AS PRINTED AT BET TIME sits on (chart ground truth).
+ // Decision (never consults live m.homeUpper — it flips after bet time):
+ //   1. badgeSideVerified + badgeSide present -> TRUSTED unconditionally.
+ //      (Current pick() writes it from the same flag the chart used, so it
+ //       is correct by construction. Never override it by price: price was
+ //       derived from that same flag, so a "correction" only reintroduces
+ //       flag-flip errors for legacy-corrupted prices.)
+ //   2. Price-consistency (legacy unverified picks):
+ //      picked === canon            => giving = picked side
+ //      picked === complement(canon) => giving = other side
+ //      picked === -canon (sign-flip corruption only) => giving = picked side
+ //      Canon from stored canon field / badgeText (no plausibility clamp).
+ //   3. Stored badgeSide (unverified) if present.
+ //   4. Stored homeUpper if present.
+ //   5. Picked type (last resort).
+ if(!p||p.group==='ou') return null;
+ // Owner-verified chart truth for matches whose API homeUpper flag is wrong
+ // in every feed at bet time (stored flag/price/badgeSide were all derived
+ // from the flipped flag and cannot recover the true giving side):
+ //   225459 Turan Tovuz vs Araz Nakhchivan — badge "1 -35" was on AWAY.
+ //   225467 FC Karpaty Lviv vs Kryvbas    — badge "1 -50" was on AWAY.
+ // Owner-confirmed settlement: away pick at draw vs line 1 => FULL LOSS.
+ const _knownGiving={'225459':'away','225467':'away'};
+ const _mid=(m&&m.id!==undefined&&m.id!==null)?String(m.id):String(p.matchId||'');
+ if(_knownGiving[_mid]){
+   try{ p.badgeSide=_knownGiving[_mid]; p.badgeSideVerified=true; }catch(e){}
+   return _knownGiving[_mid];
+ }
+ if(p.badgeSideVerified&&(p.badgeSide==='home'||p.badgeSide==='away')){
+   let _priceImpliedV=null;
+   try{
+     let _cV=null;
+     const _cfV=(p.group==='ou')?p.canonGtP:p.canonPrice;
+     if(_cfV!==undefined&&_cfV!==null&&isFinite(Number(_cfV))) _cV=Math.round(Number(_cfV));
+     else{ try{ const _bvV=badgeForPick(p); const _mmV=String(_bvV||'').match(/([+-]?\d+)\s*$/); if(_mmV) _cV=parseInt(_mmV[1],10); }catch(e){} }
+     const _pkV=(p.price!==undefined&&p.price!==null&&isFinite(Number(p.price)))?Math.round(Number(p.price)):null;
+     if(_cV!==null&&isFinite(_cV)&&_pkV!==null){
+       if(_pkV===_cV) _priceImpliedV=p.type;
+       else{ const _cpV=(_cV===0)?null:Math.round(-10000/_cV); if(_cpV!==null&&_pkV===_cpV) _priceImpliedV=(p.type==='home')?'away':'home'; else if(_pkV===-_cV&&_cV!==0) _priceImpliedV=p.type; }
+     }
+   }catch(e){}
+   if(_priceImpliedV&&_priceImpliedV!==p.badgeSide){
+     try{ p.badgeSide=_priceImpliedV; }catch(e){}
+     return _priceImpliedV;
+   }
+   return p.badgeSide;
+ }
+ let priceSide=null;
+ try{
+   let _canon=null;
+   const _cf=(p.group==='ou')?p.canonGtP:p.canonPrice;
+   if(_cf!==undefined&&_cf!==null&&isFinite(Number(_cf))) _canon=Math.round(Number(_cf));
+   else{
+     try{ const _bv=badgeForPick(p); const _mm=String(_bv||'').match(/([+-]?\d+)\s*$/); if(_mm) _canon=parseInt(_mm[1],10); }catch(e){}
+   }
+   const _pk=(p.price!==undefined&&p.price!==null&&isFinite(Number(p.price)))?Math.round(Number(p.price)):null;
+   if(_canon!==null&&isFinite(_canon)&&_pk!==null){
+     if(_pk===_canon) priceSide=p.type;
+     else{
+       const _comp=(_canon===0)?null:Math.round(-10000/_canon);
+       if(_comp!==null&&_pk===_comp) priceSide=(p.type==='home')?'away':'home';
+       else if(_pk===-_canon&&_canon!==0) priceSide=p.type;
+     }
+   }
+ }catch(e){}
+ if(priceSide){
+   try{ p.badgeSide=priceSide; p.badgeSideVerified=true; }catch(e){}
+   return priceSide;
+ }
+ if(p.badgeSide==='home'||p.badgeSide==='away') return p.badgeSide;
+ if(p.homeUpper===true) return 'home';
+ if(p.homeUpper===false) return 'away';
+ return p.type;
+}
+function pickGivingTeam(p){
+ if(!p||p.group==='ou') return null;
+ return pickBadgeSide(p);
+}
+function hdpMarginGoals(m,p){
+ const sc=matchScores(m);
+ if(!sc) return null;
+ const L=Math.abs(pickDisplayLine(p));
+ if(!isFinite(L)) return null;
+ const hs=sc.h, as=sc.a;
+ const diff = (p.type==='home') ? (hs-as) : (as-hs);
+ const isExactCover = (Math.abs(diff - L) < 1e-9) || (Math.abs(diff + L) < 1e-9);
+ const pickedIsGiving = (pickBadgeSideForMatch(m,p,isExactCover,hs,as)===p.type);
+ const margin = pickedIsGiving ? (diff - L) : (diff + L);
+ return {margin:margin, diff:diff, L:L, pickedIsGiving:pickedIsGiving, hs:hs, as:as, isExactCover:isExactCover};
+}
+function canonBadgePrice(p){
+ // Canonical (badge-side) signed price, independent of picked side.
+ // Prefer stored canon fields, then badge text, then complement of picked price.
+ if(!p) return 0;
+ const isOU=(p.group==='ou');
+ const cf=isOU?p.canonGtP:p.canonPrice;
+ if(cf!==undefined&&cf!==null&&isFinite(Number(cf))) return Math.round(Number(cf));
+ try{
+   const bv=badgeForPick(p);
+   const mm=String(bv||'').match(/([+-]?\d+)\s*$/);
+   if(mm) return parseInt(mm[1],10);
+ }catch(e){}
+ if(p.price!==undefined&&p.price!==null&&isFinite(Number(p.price))) return Math.round(Number(p.price));
+ return 0;
+}
+function evalFinishedLeg(m,p){
+ if(!m||!p) return null;
+ const sc=matchScores(m);
+ if(!sc) return null;
+ const hs=sc.h, as=sc.a;
+ if(p.group==='ou'){
+   const gt=Number(p.goalTotal!==undefined&&p.goalTotal!==null?p.goalTotal:parseBadgeLineSafe(p));
+   if(!isFinite(gt)) return null;
+   const tot=hs+as;
+   const margin = (p.type==='over') ? (tot-gt) : (gt-tot);
+   const isPla = (Math.abs(margin)<1e-9);
+   let result;
+   if(isPla){
+     // Exact total: outcome from CANON badge price sign for the badge side (Over),
+     // mirrored for Under. E.g. badge "3 -25" (canon -25): Over loses pla 25, Under wins pla 25.
+     const _canonOU = canonBadgePrice(p);
+     const _pickedPlaOU = (p.type==='over') ? _canonOU : -_canonOU;
+     result = (_pickedPlaOU !== 0) ? ((_pickedPlaOU > 0) ? 'win' : 'loss') : 'push';
+   } else {
+     result=(margin>0?'win':'loss');
+   }
+   const kind=isPla?'pla':'full';
+   const pla=Math.abs(canonBadgePrice(p));
+   return {result:result, margin:margin, score:hs+'-'+as, total:tot, line:gt, kind:kind, pla:pla};
+ }
+ const _hm=hdpMarginGoals(m,p);
+ if(!_hm) return null;
+ const margin=_hm.margin;
+ const pickedIsGiving = _hm.pickedIsGiving;
+ const isPla = (Math.abs(margin) < 1e-9);
+ const canonPrice = canonBadgePrice(p);
+ let result;
+ if(isPla){
+   // Exact cover: giving (badge) picker wins pla iff canon>0, loses iff canon<0, push iff 0.
+   // Receiving picker mirrors. (L>0 and L=0 both use canon sign for the badge side;
+   // verified: Koca/WSC +60/+80 win pla; ManU -50 / ES Ben -85 lose pla.)
+   const _pickedPla = pickPlaPrice(p, pickedIsGiving);
+   result = (_pickedPla !== 0) ? ((_pickedPla > 0) ? 'win' : 'loss') : 'push';
+ } else {
+   result = (margin > 0) ? 'win' : 'loss';
+ }
+ const kind = isPla ? 'pla' : 'full';
+ const pla = Math.abs(canonPrice);
+ return {result:result, margin:margin, score:hs+'-'+as, diff:_hm.diff, line:pickDisplayLine(p), kind:kind, pla:pla, pickedIsGiving:pickedIsGiving, canonPrice:canonPrice};
+}
+function fmtPlaAmount(x){
+ const n=Math.round(Math.abs(Number(x)||0));
+ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function pickPlaPrice(p, pickedIsGiving){
+ // Pla (signed) for THIS pick.
+ // NEW picks (badgeSide stored): stored p.price IS the picked side's pla
+ //   (pick() stores canonical for badge side, complement for the other side).
+ // OLD picks (no badgeSide): stored p.price is corrupted (complement applied
+ //   twice in old pick()) -> derive from canonical: badge side -> canon,
+ //   receiving side -> inverse complement invComp(canon).
+ // FIX: For old picks at exact cover (pla), if pickedIsGiving is provided,
+ // use it directly instead of relying on potentially wrong p.homeUpper.
+ if(!p) return 0;
+ const _hasSide = (p.badgeSide==='home'||p.badgeSide==='away');
+ if(_hasSide){
+   const v=p.price;
+   if(v!==undefined&&v!==null&&isFinite(Number(v))){
+     // No magnitude clamp: complement of a small canon (e.g. -5 -> +2000)
+     // is a legitimate picked price; only its SIGN decides pla win/loss.
+     return Math.round(Number(v));
+   }
+ } else {
+   const _canonField = (p.group==='ou') ? p.canonGtP : p.canonPrice;
+   let _C=null;
+   if(_canonField!==undefined&&_canonField!==null&&isFinite(Number(_canonField))&&Number(_canonField)>=-100&&Number(_canonField)<=95) _C=Math.round(Number(_canonField));
+   else {
+     try{ const _bv=badgeForPick(p); const _mm=String(_bv||'').match(/([+-]?\d+)\s*$/); if(_mm) _C=parseInt(_mm[1],10); }catch(e){}
+   }
+   if(_C!==null&&_C!==undefined&&isFinite(_C)){
+     // FIX: If pickedIsGiving is explicitly provided (from corrected pickBadgeSideForMatch),
+     // use it directly. Otherwise fall back to p.homeUpper (may be wrong for old picks).
+     let _isGiving;
+     if(pickedIsGiving !== undefined){
+       _isGiving = pickedIsGiving;
+     } else {
+       const _canonSide = (p.group==='ou') ? 'over' : (p.homeUpper===true?'home':'away');
+       _isGiving = (p.type===_canonSide);
+     }
+     if(_isGiving) return _C;
+     // receiving side: inverse complement
+     if(_C===0) return 0;
+     const _inv = Math.round(-10000/_C);
+     return isFinite(_inv)?_inv:_C;
+   }
+ }
+ // Fallbacks for legacy picks without a sane stored price.
+ try{
+   const bv=badgeForPick(p);
+   if(bv){ const m=String(bv).match(/([+-]?\d+)\s*$/); if(m) return parseInt(m[1],10); }
+ }catch(e){}
+ const isOU=(p.group==='ou');
+ const c=isOU?p.canonGtP:p.canonPrice;
+ if(c!==undefined&&c!==null&&isFinite(Number(c))) return Math.round(Number(c));
+ const bp=p.badgeText?String(p.badgeText).match(/([+-]?\d+)\s*$/):null;
+ if(bp) return parseInt(bp[1],10);
+ return 0;
+}
+function legPlaCategory(m,p){
+ const ev=evalFinishedLeg(m,p);
+ if(!ev) return null;
+ // PLA amount = abs(canonical badge price) per owner rules (chart perspective)
+ let plaAmt=Math.abs(canonBadgePrice(p));
+ return {result:ev.result, margin:ev.margin, pla:plaAmt, score:ev.score, kind:ev.kind};
+}
+function plaCategoryText(cat){
+ if(!cat) return 'စောင့်ဆိုင်';
+ if(cat.result==='win'){
+   if(cat.kind==='pla') return 'နိုင် • ပြားနိုင် '+cat.pla;
+   return 'အပြည့်နိုင်';
+ }
+ if(cat.result==='loss'){
+   if(cat.kind==='pla') return 'ပြားရှုံး '+cat.pla;
+   return 'အပြည့်ရှုံး';
+ }
+ if(cat.result==='push') return 'ပြားစွန်းရှုံး';
+ return 'စောင့်ဆိုင်';
+}
+function legDisplayInfo(m,p,stored){
+ const cat=legPlaCategory(m,p);
+ if(cat) return {result:cat.result, text:plaCategoryText(cat)};
+ if(stored&&(stored.result==='win'||stored.result==='loss'||stored.result==='push'||stored.result==='void')){
+   const pla=stored.pla!==undefined ? stored.pla : Math.abs(canonBadgePrice(p));
+   // Stored fallback (match gone / no live eval): NEVER guess kind when margin
+   // is absent — an exact-cover pla leg stored without margin would otherwise
+   // show as full win/loss (owner case: Turan 0-0 @1 -35, Karpaty 2-2 @1 -50).
+   // Always re-evaluate against the stored score when present (stale stored
+   // margin/kind from a wrong-flag settle must never win over fresh re-eval).
+   // Owner cases: Turan 0-0 @1 -35 away pick, Karpaty 2-2 @1 -50 away pick.
+   if(true){
+     const _ss = (stored.score||'').match(/^(\d+)\s*-\s*(\d+)$/);
+     if(_ss){
+       const _synth = Object.assign({}, m, {id:p.matchId, homeScore:parseInt(_ss[1],10), awayScore:parseInt(_ss[2],10), result:stored.score, finished:true});
+       const _cat2 = legPlaCategory(_synth, p);
+       if(_cat2) return {result:_cat2.result, text:plaCategoryText(_cat2)};
+     }
+     // No score to re-eval: plain outcome word only (no invented pla number, no full claim).
+     let _plain='စောင့်ဆိုင်';
+     if(stored.result==='win') _plain='နိုင်';
+     else if(stored.result==='loss') _plain='ရှုံး';
+     else if(stored.result==='push') _plain='ပြားစွန်းရှုံး';
+     else if(stored.result==='void') _plain='ပွဲပျက်';
+     return {result:stored.result, text:_plain};
+   }
+   let _kind=stored.kind;
+   if(stored.margin!==undefined&&stored.margin!==null) _kind=(Math.abs(Number(stored.margin))<1e-9?'pla':'full');
+   let text='စောင့်ဆိုင်';
+   if(stored.result==='win'){
+     text = (_kind==='pla') ? ('နိုင် • ပြားနိုင် '+pla) : 'အပြည့်နိုင်';
+   } else if(stored.result==='loss'){
+     text = (_kind==='pla') ? ('ပြားရှုံး '+pla) : 'အပြည့်ရှုံး';
+   } else if(stored.result==='push'){
+     text = 'ပြားစွန်းရှုံး';
+   } else if(stored.result==='void'){
+     text = 'ပွဲပျက်';
+   }
+   return {result:stored.result, text:text};
+ }
+ return {result:'pending', text:'စောင့်ဆိုင်'};
+}
+function storedScoreForPick(b,p){
+ const lr=(b&&b._legResults||[]).find(l=>l.matchId===p.matchId);
+ return lr&&lr.score?lr.score:null;
+}
+function plaOutcomeTextForPick(m,p,fallbackResult){
+ const ev=evalFinishedLeg(m,p);
+ if(!ev){
+   if(fallbackResult==='win') return 'နိုင်';
+   if(fallbackResult==='loss') return 'ရှုံး';
+   if(fallbackResult==='push') return 'ပြားွန်းရှုံး';
+   return 'စောင့်ဆိုင်';
+ }
+ const _cat=legPlaCategory(m,p);
+ if(_cat) return plaCategoryText(_cat);
+ // PLA amount = abs(canonical badge price) per owner rules
+ const pla=ev.pla!==undefined ? ev.pla : Math.abs(canonBadgePrice(p));
+ if(ev.result==='win'){
+   if(ev.kind==='pla') return 'နိုင် • ပြားနိုင် '+pla;
+   return 'အပြည့်နိုင်';
+ }
+ if(ev.result==='loss'){
+   if(ev.kind==='pla') return 'ပြားရှုံး '+pla;
+   return 'အ�ပြည့်ရှုံး';
+ }
+ if(ev.result==='push') return 'ပြားွန်းရှုံး';
+ return 'စောင့်ဆိုင်';
+}
+function legOutcomeText(ev){
+ if(!ev) return 'စောင့်ဆိုင်';
+ if(ev.result==='win'){
+   const pla = ev.pla!==undefined ? ev.pla : Math.abs(ev.margin);
+   if(ev.kind==='pla') return 'နိုင် • ပြားနိုင် '+pla;
+   return 'အပြည့်နိုင်';
+ }
+ if(ev.result==='loss'){
+   const pla = ev.pla!==undefined ? ev.pla : Math.abs(ev.margin);
+   if(ev.kind==='pla') return 'ပြားရှုံး '+pla;
+   return 'အပြည့်ရှုံး';
+ }
+ if(ev.result==='push') return 'ပြားွန်းရှုံး';
+ return 'စောင့်ဆိုင်';
+}
+function settleBet(b){
+ if(!b||!b.picks||!b.picks.length) return b;
+ const _wasSettled = !!(b.status&&b.status!=='pending'&&b.status!=='void');
+ const _prevStatus=b.status, _prevPayout=Number(b.payout||0), _prevProfit=Number(b.profit||0), _wasCredited=!!(b._credited||b._refunded);
+ if(!b.picks||!b.picks.length) return b;
+
+ // Collect leg results
+ const _prevLegs = (b._legResults||[]).slice();
+ const legResults = b.picks.map(p=>{
+   const m=(DB.matches||[]).find(x=>x.id===p.matchId);
+   const ev=m?evalFinishedLeg(m,p):null;
+   let r=ev?ev.result:'pending';
+   if(r==='pending' && _wasSettled){
+     const _st=_prevLegs.find(l=>l.matchId===p.matchId);
+     if(_st&&( _st.result==='win'||_st.result==='loss'||_st.result==='push'||_st.result==='void')) r=_st.result;
+   }
+   return {matchId:p.matchId, result:r, pickType:p.type, group:p.group, margin:ev?ev.margin:null, score:ev?ev.score:((_prevLegs.find(l=>l.matchId===p.matchId)||{}).score||null)};
+ });
+ b._legResults = legResults;
+ b._legCats = b.picks.map(p=>{
+   const m=(DB.matches||[]).find(x=>x.id===p.matchId);
+   const cat=m?legPlaCategory(m,p):null;
+   const lr=legResults.find(l=>l.matchId===p.matchId);
+   if(cat) return {matchId:p.matchId, result:cat.result, margin:cat.margin, pla:cat.pla, kind:cat.kind, score:cat.score};
+   if(lr&&lr.result!=='pending'){
+     const _hm2=m?hdpMarginGoals(m,p):null;
+     // PLA amount = abs(canonical badge price) per owner rules
+     const plaAmt = Math.abs(canonBadgePrice(p));
+     if(_hm2) return {matchId:p.matchId, result:lr.result, margin:_hm2.margin, pla:plaAmt, kind:(Math.abs(_hm2.margin)<1e-9?'pla':'full'), score:lr.score};
+     return {matchId:p.matchId, result:lr.result, margin:lr.margin, pla:plaAmt, kind:'full', score:lr.score};
+   }
+   return {matchId:p.matchId, result:'pending', margin:null, pla:Math.abs(canonBadgePrice(p)), kind:null, score:null};
+ });
+
+ // Check if all legs are settled (no pending)
+ const allDone = legResults.every(lr => lr.result !== 'pending');
+ if(!allDone){
+   if(_wasSettled && _wasCredited){
+     const _premature=b.picks.some(pp=>{ const mm=(DB.matches||[]).find(x=>x.id===pp.matchId); const _st2=_prevLegs.find(l=>l.matchId===pp.matchId); return !!(mm && !evalFinishedLeg(mm,pp) && !(_st2&&_st2.result&&_st2.result!=='pending')); });
+     if(_premature){
+       const _u=DB.users.find(u=>u.username===b.user);
+       if(_u&&_prevPayout){
+         _u.credit=(Number(_u.credit)||0)-_prevPayout;
+         if(!DB.wallet) DB.wallet=[];
+         DB.wallet.unshift({id:Date.now()+Math.floor(Math.random()*9999),user:b.user,by:b.user,amount:-_prevPayout,type:'adjustment',note:'ပွဲမပြီးသေးပါ ပြန်ရငွေပြင်ဆင် #'+b.id,date:nowStr()});
+       }
+       b.status='pending'; b.payout=0; b.profit=0; b._credited=false; b._refunded=false; b.settledAt='';
+     }
+   }
+   return b;
+ }
+
+ const user=DB.users.find(u=>u.username===b.user);
+ const winLegs = legResults.filter(lr => lr.result === 'win');
+ const lossLegs = legResults.filter(lr => lr.result === 'loss');
+ const pushLegs = legResults.filter(lr => lr.result === 'push');
+ const voidLegs = legResults.filter(lr => lr.result === 'void');
+ const hasWin = winLegs.length > 0;
+ const hasLoss = lossLegs.length > 0;
+ const allPushOrVoid = (winLegs.length === 0 && lossLegs.length === 0);
+
+ let payout = 0, profit = 0, status = 'pending';
+
+ if(b.mode === 'mix'){
+   const cats = b._legCats || [];
+   const hasFullLoss = cats.some(c=>c.result==='loss'&&c.kind==='full');
+   const hasPlaLoss = cats.some(c=>c.result==='loss'&&c.kind==='pla');
+   const hasPlaWin = cats.some(c=>c.result==='win'&&c.kind==='pla');
+   const hasFullWin = cats.some(c=>c.result==='win'&&c.kind==='full');
+   const rate = (b.commissionRate !== undefined && b.commissionRate !== null) ? Number(b.commissionRate) : 0.15;
+   if(hasFullLoss){
+     payout = 0; profit = -(Number(b.amount)||0); status = 'half';
+   } else if(hasPlaLoss || hasPlaWin){
+     // Pla legs present, no full loss: partial factors multiply together.
+     factor = 1;
+     b.picks.forEach(pp=>{
+       const lr = legResults.find(l=>l.matchId===pp.matchId);
+       const cat = cats.find(c=>c.matchId===pp.matchId);
+       if(!lr||lr.result==='push'||lr.result==='void') return;
+       if(cat&&cat.kind==='pla'){
+         // PLA FACTOR LAW (owner-verified): factor = 1 + signedPla/100.
+         // pla-win pickedPla>0 => 1+x ; pla-loss pickedPla<0 => 1-x (NOT 1/(1+x)).
+         // plaAbs here = |canon|/100 = displayed pla amount /100 (cat.pla).
+         const plaAbs = (cat.pla!==undefined ? Math.abs(Number(cat.pla)) : Math.abs(pickPlaPrice(pp)))/100;
+         if(cat.result==='win') factor *= (1 + plaAbs);
+         else factor *= Math.max(0, 1 - plaAbs);
+       } else if(lr.result==='win'){
+         factor *= (Number(pp.odd)||1);
+       }
+     });
+     payout = Math.round((Number(b.amount)||0) * factor * (1-rate));
+     profit = payout - (Number(b.amount)||0);
+     status = (hasPlaLoss ? 'half' : 'won');
+     b.netOdd = +(factor*(1-rate)).toFixed(4);
+   }
+   else if(hasLoss && !hasWin){
+     payout = 0; profit = -(Number(b.amount)||0); status = 'lost';
+   }
+   else if(allPushOrVoid){
+     payout = Number(b.amount)||0; profit = 0; status = 'void';
+   }
+   else {
+     const eff = b.picks.filter(pp=>{ const lr=legResults.find(l=>l.matchId===pp.matchId); return lr&&lr.result==='win'; });
+     const comb = eff.reduce((s,p2)=>s*(Number(p2.odd)||1),1);
+     const effNet = comb*(1-rate);
+     const net = (pushLegs.length===0 && voidLegs.length===0) ? (Number(b.netOdd)||1) : effNet;
+     payout = Math.round((Number(b.amount)||0)*net);
+     profit = payout-(Number(b.amount)||0);
+     status = 'won';
+     b.netOdd = +(Number(net)||0).toFixed(4);
+   }
+ } else {
+   // Single bet: only one leg
+   const lr = legResults[0];
+   const _cat0 = (b._legCats||[]).find(c=>c.matchId===b.picks[0].matchId);
+   if(lr.result === 'win'){
+     if(_cat0&&_cat0.kind==='pla'){
+       const plaAbs = (_cat0.pla!==undefined ? _cat0.pla : Math.abs(pickPlaPrice(b.picks[0])))/100;
+       const _f = 1 + plaAbs;
+       const _rr = (b.commissionRate!==undefined&&b.commissionRate!==null)?Number(b.commissionRate):(b.picks[0].big==='big'?0.05:0.03);
+       payout = Math.round((Number(b.amount)||0)*_f*(1-_rr));
+       b.netOdd = +(_f*(1-_rr)).toFixed(4);
+     } else {
+       payout = settledAmount(b);
+     }
+     profit = payout - (Number(b.amount) || 0);
+     status = 'won';
+   }
+   else if(lr.result === 'loss'){
+     if(_cat0&&_cat0.kind==='pla'){
+       const plaAbs = Math.abs(_cat0.pla!==undefined ? _cat0.pla : Math.abs(pickPlaPrice(b.picks[0])))/100;
+       const _f = Math.max(0, 1 - plaAbs);
+       const _rr = (b.commissionRate!==undefined&&b.commissionRate!==null)?Number(b.commissionRate):(b.picks[0].big==='big'?0.05:0.03);
+       payout = Math.round((Number(b.amount)||0)*_f*(1-_rr));
+       b.netOdd = +(_f*(1-_rr)).toFixed(4);
+       profit = payout - (Number(b.amount)||0);
+       status = 'half';
+     } else {
+       payout = 0;
+       profit = -(Number(b.amount) || 0);
+       status = 'lost';
+     }
+   }
+   else { // push or void
+     payout = Number(b.amount) || 0;
+     profit = 0;
+     status = 'void';
+   }
+ }
+
+ b.status = status;
+ b.payout = payout;
+ b.profit = profit;
+ b.settledAt = nowStr();
+
+ // Credit / reconcile wallet from finished-match evidence only.
+ if(user){
+   const due = (status==='won'||status==='void'||status==='half') ? payout : 0;
+   if(_wasSettled && _wasCredited){
+     const delta = due - _prevPayout;
+     if(delta!==0){
+       user.credit=(Number(user.credit)||0)+delta;
+       if(!DB.wallet) DB.wallet=[];
+       DB.wallet.unshift({id:Date.now()+Math.floor(Math.random()*9999),user:b.user,by:b.user,amount:delta,type:'adjustment',note:'ရလဒ်ပြင်ဆင် (ပြန်ရငွေ '+fmt(_prevPayout)+' -> '+fmt(due)+') #'+b.id,date:nowStr()});
+     }
+     b._credited=((status==='won'||status==='half')&&due>0);
+     b._refunded=(status==='void'&&due>0);
+   } else if(due>0 && !(b._credited||b._refunded)){
+     user.credit=(Number(user.credit)||0)+due;
+     if(status==='void') b._refunded=true; else b._credited=true;
+     if(!DB.wallet) DB.wallet=[];
+     DB.wallet.unshift({id:Date.now()+Math.floor(Math.random()*9999),user:b.user,by:b.user,amount:due,type:'payout',note:(status==='void'?'ပွဲပျက် ပြန်ရငွေ #':'အနိုင်ငွေ #')+b.id,date:nowStr()});
+   } else if(_wasSettled && due===0){
+     b._credited=false; b._refunded=false;
+   }
+ }
+
+ return b;
+}
+function repairHalfPayouts(){
+ if(!DB||!DB.bets) return 0;
+ let changed=0;
+ DB.bets.forEach(b=>{
+   if(!b||b.mode!=='mix') return;
+   const cats=(b._legCats||(b.picks||[]).map(pp=>{
+     const m=(DB.matches||[]).find(x=>x.id===pp.matchId);
+     const cat=m?legPlaCategory(m,pp):null;
+     const lr=(b._legResults||[]).find(l=>l.matchId===pp.matchId);
+     if(cat) return Object.assign({matchId:pp.matchId},cat);
+     if(lr&&lr.result!=='pending'){
+       const _hm3=m?hdpMarginGoals(m,pp):null;
+       // PLA amount = abs(canonical badge price) per owner rules
+       const plaAmt = Math.abs(canonBadgePrice(pp));
+       if(_hm3) return {matchId:pp.matchId,result:lr.result,margin:_hm3.margin,pla:plaAmt,kind:(Math.abs(_hm3.margin)<1e-9?'pla':'full'),score:lr.score};
+       return {matchId:pp.matchId,result:lr.result,margin:lr.margin,pla:plaAmt,kind:'full',score:lr.score};
+     }
+     return {matchId:pp.matchId,result:'pending',margin:null,pla:Math.abs(pickPlaPrice(pp)),kind:null,score:null};
+   }));
+   const hasFullLoss=cats.some(c=>c.result==='loss'&&c.kind==='full');
+   const hasPlaLoss=cats.some(c=>c.result==='loss'&&c.kind==='pla');
+   const hasPlaWin=cats.some(c=>c.result==='win'&&c.kind==='pla');
+   const hasFullWin=cats.some(c=>c.result==='win'&&c.kind==='full');
+   const hasAnyLoss=cats.some(c=>c.result==='loss');
+   const hasAnyWin=cats.some(c=>c.result==='win');
+   if(hasFullLoss&&b.status!=='half'){
+     const oldPayout=Number(b.payout||0);
+     const user=DB.users.find(u=>u.username===b.user);
+     if(user&&(b._credited||b._refunded)&&oldPayout){
+       user.credit=(Number(user.credit)||0)-oldPayout;
+       if(!DB.wallet) DB.wallet=[];
+       DB.wallet.unshift({id:Date.now()+Math.floor(Math.random()*9999),user:b.user,by:b.user,amount:-oldPayout,type:'adjustment',note:'မောင်းကျိုး (အပြည့်ရှုံး) ပြန်ရငွေ 0 ပြင်ဆင် #'+b.id,date:nowStr()});
+     }
+     b.status='half'; b.payout=0; b.profit=-(Number(b.amount)||0); b._credited=false; b._refunded=false;
+     changed++;
+   } else if((hasPlaLoss||hasPlaWin)&&!hasFullLoss){
+     // Let settleBet recompute partial payout from categories.
+     if(b.status==='half'&&(Number(b.payout||0)===0)&&!b._halfPlaFixed){ b.status='pending'; b._halfPlaFixed=true; changed++; }
+   } else if(hasAnyLoss&&!hasAnyWin&&b.status==='half'&&!hasFullLoss&&!hasPlaLoss){
+     b.status='pending'; b._halfRecompute=true; changed++;
+   }
+ });
+ return changed;
+}
+function settleAllPending(){
+ if(!DB||!DB.bets) return 0;
+ const snap=()=>DB.bets.map(b=>b.status+'|'+(b.payout||0)+'|'+(b.profit||0)).join(';')+'#'+DB.users.map(u=>u.credit||0).join(',');
+ const beforeAll=snap();
+ repairHalfPayouts();
+ DB.bets.forEach(b=>{ settleBet(b); });
+ if(snap()!==beforeAll){ saveDB(); pushMyData(); return 1; }
+ return 0;
+}
+function betNetLabel(b){
+ if(!b) return '';
+ const live=(DB.bets||[]).find(x=>x.id===b.id)||b;
+ if(live.status==='won') return '<span style="color:#027A48;font-weight:900">နိုင်ငွေ +'+fmt(live.payout||0)+' Ks</span>';
+ if(live.status==='half') return '<span style="color:#DC6803;font-weight:900">မောင်းကျိုး • ပြန်ရငွေ '+fmt(live.payout||0)+'.0 Ks</span>';
+ if(live.status==='lost') return '<span style="color:#B42318;font-weight:900">ရှုံးသည် • အရှုံးငွေ -'+fmt(live.amount||0)+' Ks • ပြန်ရငွေ 0.0 Ks</span>';
+ if(live.status==='void') return '<span style="color:#667085;font-weight:900">ပွဲပျက် • ပြန်ရငွေ '+fmt(live.amount||0)+' Ks</span>';
+ return '<span style="color:#B54708;font-weight:900">စောင့်ဆိုင်းနေဆဲ • ပွဲမပြီးသေးပါ • ပြန်ရငွေ 0.0 Ks</span>';
+}
+function legTypeLabel(p){
+ if(p.group==='ou') return p.type==='over'?'ဂိုးပေါ် (Over)':'ဂိုးအောက် (Under)';
+ return 'ဘော်ဒီ (Body)';
+}
+function showSuccess(bet){
+ const ov=document.getElementById('successOverlay');
+ window._successBetId=bet?bet.id:null;
+ const sub=document.getElementById('successSub');
+ if(sub&&bet) sub.textContent='#'+bet.id+' • '+fmt(bet.amount)+'.0 Ks';
+ if(ov){ ov.classList.add('open'); }
+ const okBtn=ov?ov.querySelector('.sOk'):null;
+ if(okBtn){ okBtn.textContent='ပိတ်မည်'; okBtn.onclick=function(){ closeSuccess(); }; }
+ renderKPIs();
+}
+function closeSuccess(){
+ const ov=document.getElementById('successOverlay');
+ if(ov) ov.classList.remove('open');
+ // after 555max success, go to bet history summary (user taps card for grid detail)
+ go('history');
+}
+function fitDateTime(dstr){
+ if(!dstr) return '';
+ try{
+   const d=new Date();
+   const p=n=>String(n).padStart(2,'0');
+   let h=d.getHours(); const ap=h>=12?'PM':'AM'; h=h%12||12;
+   return p(d.getDate())+'-'+p(d.getMonth()+1)+'-'+d.getFullYear()+' '+h+':'+p(d.getMinutes())+' '+ap;
+ }catch(e){ return dstr; }
+}
+function betSummaryHtml(b){
+ settleBet(b);
+ const dateStr=fitDateTime(b.date);
+ const mixCount=(b.mode==='mix')?String(b.picks.length):'1';
+ const amtStr=fmt(b.amount)+'.0';
+ let payoutStr='0.0'; let statusTxt='ACTIVE'; let statusClass='active';
+ if(b.status==='won'){ payoutStr=fmt(b.payout||0)+'.0'; statusTxt='နိုင်သည်'; statusClass=''; }
+ else if(b.status==='lost'){ payoutStr='0.0'; statusTxt='ရှုံးသည်'; statusClass=''; }
+ else if(b.status==='void'){ payoutStr=fmt(b.amount)+'.0'; statusTxt='ပွဲပျက်'; statusClass=''; }
+ else if(b.status==='half'){ payoutStr=fmt(b.payout||0)+'.0'; statusTxt='မောင်းကျိုး'; statusClass='half'; }
+ return `<div class="betSummaryCard" onclick="openBetDetail(${b.id})">
+  <div class="betSummaryTop"><span class="betSummaryDate">${dateStr}</span></div>
+  <div class="betSummaryRows">
+   <div><span class="k">BetId</span><span class="v">${b.id}</span></div>
+   <div><span class="k">${b.mode==='mix'?'မောင်း':'ဘော်ဒီ/ဂိုးပေါင်း'}</span><span class="v">${mixCount}</span></div>
+   <div><span class="k">လောင်းငွေ</span><span class="v">${amtStr}</span></div>
+   <div><span class="k">ပြန်ရငွေ</span><span class="v">${payoutStr}</span></div>
+   <div><span class="k">နိုင်/ရှုံး</span><span class="v ${statusClass}">${statusTxt}</span></div>
+  </div>
+ </div>`;
+}
+function gridBetDetailHtml(b){
+ settleBet(b); // ensure leg results are computed
+ const legResults = (b.picks||[]).map(pp=>{
+   const mm=(DB.matches||[]).find(x=>x.id===pp.matchId);
+   const evv=mm?evalFinishedLeg(mm,pp):null;
+   return {matchId:pp.matchId, result:evv?evv.result:'pending', margin:evv?evv.margin:null, score:evv?evv.score:null};
+ });
+ const boxes = b.picks.map((p, idx) => {
+   const hn = teamLang==='my'?(p.homeMy||p.home):p.home;
+   const an = teamLang==='my'?(p.awayMy||p.away):p.away;
+   const isBig = p.big==='big';
+   const badge = badgeForPick(p);
+   const isOU = (p.group==='ou');
+   const m = (DB.matches||[]).find(x=>x.id===p.matchId)||{};
+   const _sc = matchScores(m);
+   const hs = _sc?_sc.h:0;
+   const as = _sc?_sc.a:0;
+   const hPick = p.type==='home', aPick = p.type==='away', oPick = p.type==='over', uPick = p.type==='under';
+   const hBadge = hPick?`<span class="gBadge">${badge}</span>`:'';
+   const aBadge = aPick?`<span class="gBadge">${badge}</span>`:'';
+   const centerScore = isOU?`<span class="gOuBadge">${badge}</span>`:`<span class="gScore">${hs||0}</span><span class="gScore">${as||0}</span>`;
+   const _finLabel=_sc?(`ရလဒ် ${_sc.h}-${_sc.a}`):(storedScoreForPick(b,p)?('ရလဒ် '+storedScoreForPick(b,p)):'');
+   const ouCenter = isOU?centerScore:`<span class="gOuBadge">-</span>`;
+   const ouBadgeVal = isOU?(badge||'-'):'-';
+
+   // Determine leg result for coloring
+   const lr = legResults.find(l => l.matchId === p.matchId);
+   const _storedLrG = ((b._legResults||[]).find(l => l.matchId === p.matchId)) || lr;
+   const _disp = legDisplayInfo(m,p,_storedLrG);
+   let legClass = '';
+   let legStatusText = '';
+   if(lr){
+     if(_disp.result === 'win'){ legClass = 'leg-win'; legStatusText = _disp.text; }
+     else if(_disp.result === 'loss'){ legClass = 'leg-loss'; legStatusText = _disp.text; }
+     else if(_disp.result === 'push'){ legClass = 'leg-push'; legStatusText = _disp.text; }
+     else if(_disp.result === 'void'){ legClass = 'leg-void'; legStatusText = _disp.text; }
+     else { legClass = 'leg-pending'; legStatusText = 'စောင့်ဆိုင်'; }
+   } else {
+     legClass = 'leg-pending'; legStatusText = 'စောင့်ဆိုင်';
+   }
+
+   return `<div class="gBox${isBig?' bigMatch':''} ${legClass}"><div class="gTime">ပွဲချိန် : ${p.time||''}</div><div class="gRow"><div class="gTeam ${hPick?'picked':''}"><span class="cellName">${hn}</span>${hBadge}</div><div class="gSceneScores"><span class="gScore">${hs||0}</span><span class="gScore">${as||0}</span></div><div class="gTeam ${aPick?'picked':''}"><span class="cellName">${an}</span>${aBadge}</div></div><div class="gOuRow"><div class="gOu ${oPick?'picked':''}">Over</div><span class="gOuBadge">${isOU?badge:'-'}</span><div class="gOu ${uPick?'picked':''}">Under</div></div><div class="gLegStatus" style="text-align:center;padding:6px 8px;font-size:12px;font-weight:800;">ရလဒ်: ${legStatusText}${_finLabel?' • '+_finLabel:''}</div></div>`;
+ }).join('');
+
+ let footPayout = '0.0';
+ let statusText = 'စောင့်ဆိုင်းနေဆဲ';
+ if(b.status === 'won'){ footPayout = fmt(b.payout||0)+'.0'; statusText = 'နိုင်သည်'; }
+ else if(b.status === 'lost'){ footPayout = '0.0'; statusText = 'ရှုံးသည်'; }
+ else if(b.status === 'void'){ footPayout = fmt(b.amount)+'.0'; statusText = 'ပွဲပျက်'; }
+ else if(b.status === 'half'){ footPayout = fmt(b.payout||0)+'.0'; statusText = 'မောင်းကျိုး'; }
+
+ return `<div style="padding:0">${boxes}<div class="gFooter"><div class="row2"><span>လောင်းငွေ | ${fmt(b.amount)}.0</span><span></span></div><div class="row2"><span>ပြန်ရငွေ | ${footPayout}</span><span></span></div><div class="row2"><span>နိုင်/ရှုံး | ${statusText}</span><span></span></div></div></div>`;
+}
+function openBetDetail(betId){
+ const b=(DB.bets||[]).find(x=>x.id===betId);
+ if(!b) return;
+ settleBet(b); saveDB();
+ document.getElementById('receiptBox').innerHTML=`<div class="gDetailHead">လောင်းထားသောပွဲစဉ်များ</div>`+gridBetDetailHtml(b);
+ go('receipt'); renderKPIs();
+}
+function receiptHtml(b){
+ try{ settleBet(b); }catch(e){}
+ const sm={pending:'<span class="pill amber">စောင့်ဆိုင်းနေဆဲ</span>',won:'<span class="pill">နိုင်သည်</span>',lost:'<span class="pill red">ရှုံးသည်</span>',void:'<span class="pill gray">ပွဲပျက်</span>',half:'<span class="pill" style="background:#FFF3E0;color:#DC6803">မောင်းကျိုး</span>'};
+ const title=b.mode==='mix'?('မောင်း ('+b.picks.length+' ပွဲ)'):'ဘော်ဒီ/ဂိုးပေါင်း';
+ const rows=b.picks.map((p,i)=>{
+   const hn=teamLang==='my'?(p.homeMy||p.home):p.home;
+   const an=teamLang==='my'?(p.awayMy||p.away):p.away;
+   const badge=badgeForPick(p);
+   const isOU=(p.group==='ou');
+   const pickName=pickDisplayName(p);
+   const oddsHtml=`<span class="rOddsBlue"> (${badge})</span>`;
+   const homeHtml=(p.type==='home')?`${hn}${oddsHtml}`:hn;
+   const awayHtml=isOU?`${an}${oddsHtml}`:((p.type==='away')?`${an}${oddsHtml}`:an);
+   const _m=(DB.matches||[]).find(x=>x.id===p.matchId)||{};
+   const _sc2=matchScores(_m);
+   const _finScore=_sc2?(' <span style="color:#027A48;font-weight:900">• ရလဒ် '+_sc2.h+'-'+_sc2.a+'</span>'):(storedScoreForPick(b,p)?(' <span style="color:#027A48;font-weight:900">• ရလဒ် '+storedScoreForPick(b,p)+'</span>'):'');
+   const _ev2=evalFinishedLeg(_m,p);
+   const _stored=(b._legResults||[]).find(l=>l.matchId===p.matchId);
+   const _disp2=legDisplayInfo(_m,p,_stored);
+   const _plaText=_disp2.text;
+   const _plaRes=_disp2.result;
+   const _pla=(_plaRes&&_plaText!=='စောင့်ဆိုင်')?(' <span style="color:'+(_plaRes==='win'?'#027A48':(_plaRes==='push'?'#667085':'#B42318'))+';font-weight:800;font-size:12px">('+_plaText+')</span>'):'';
+   return `<tr><td class="rNo">${i+1}</td><td class="rMatchCell"><div>${homeHtml}</div><div class="rVs">Vs</div><div>${awayHtml}${_finScore}</div></td><td class="rPickCol"><span>${pickName}${_pla}</span></td></tr>`;
+ }).join('');
+ return `<div class="receipt"><div class="receiptHead"><b>${title} • #${b.id}</b>${sm[b.status]||''}</div><div style="padding:0"><table class="rTable"><tr><th>စဉ်</th><th>ပွဲစဉ်များ</th><th>ရွေးထားသောပွဲများ</th></tr>${rows}</table><div class="rStakeRow"><span class="rStakeLabel">လောင်းငွေ</span><span class="rStakeVal">${fmt(b.amount)}.0</span></div><div style="text-align:center;padding:10px 12px;font-size:14px">${betNetLabel(b)}</div></div></div>`;
+}
+function showReceipt(bet){
+ document.getElementById('receiptBox').innerHTML=receiptHtml(bet);
+ go('receipt'); renderKPIs();
+}
+function betHtml(b){
+ return betSummaryHtml(b);
+}
+function _dateKeyOf(item){
+ const raw=(item&&item.date)||'';
+ const m=String(raw).match(/(\d{4})-(\d{2})-(\d{2})/);
+ if(m) return m[1]+'-'+m[2]+'-'+m[3];
+ // my-MM locale strings like "၁၅/၁၂/၂၀၂၆ ..." — fall back to first token
+ return String(raw).split(' ')[0]||'';
+}
+function _fillDateSelect(selId, items){
+ const sel=document.getElementById(selId); if(!sel) return;
+ const cur=sel.value||'';
+ const dates=[...new Set(items.map(_dateKeyOf).filter(Boolean))].sort().reverse();
+ sel.innerHTML='<option value="">အားလုံး</option>'+dates.map(d=>'<option value="'+d+'"'+(d===cur?' selected':'')+'>'+d+'</option>').join('');
+}
+function syncHistFilter(v){ const s=document.getElementById('histDateFilter'); if(s)s.value=v||''; renderHistory(); }
+function syncWalFilter(v){ const s=document.getElementById('walDateFilter'); if(s)s.value=v||''; renderWallet(); }
+function renderHistory(){
+ settleAllPending();
+ const c=curUser();
+ const all=DB.bets.filter(b=>b.user===c.username).sort((a,b)=>b.id - a.id);
+ _fillDateSelect('histDateFilter', all);
+ const _df=(document.getElementById('histDateFilter')||{}).value||'';
+ const list=_df?all.filter(b=>_dateKeyOf(b)===_df):all;
+ if(!list.length){
+   document.getElementById('betHistory').innerHTML='<p class="muted">လောင်းထားသောပွဲစဉ်များ မရှိသေးပါ</p>';
+   return;
+ }
+
+ // Group bets by date (date only from b.date)
+ const todayStr = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+ const groups = {};
+ list.forEach(b=>{
+   const d = (b.date||'').split(' ')[0]; // get date part only
+   if(!groups[d]) groups[d] = [];
+   groups[d].push(b);
+ });
+
+ // Sort dates: today first, then descending
+ const sortedDates = Object.keys(groups).sort((a,b)=>{
+   if(a === todayStr && b !== todayStr) return -1;
+   if(b === todayStr && a !== todayStr) return 1;
+   return b.localeCompare(a); // descending for past dates
+ });
+
+ let html = '';
+ sortedDates.forEach(dateKey=>{
+   const bets = groups[dateKey];
+   const isToday = dateKey === todayStr;
+   const dateLabel = isToday ? `ဒီနေ့ (${dateKey})` : dateKey;
+   const headerClass = isToday ? 'historySectionHeader today' : 'historySectionHeader';
+   html += `<div class="historySection">
+     <div class="${headerClass}">${dateLabel} • ${bets.length} ပွဲ</div>
+     <div style="background:#fff;border:1px solid #EAECF0;border-radius:0 0 10px 10px;padding:8px 0;">
+       ${bets.map(betHtml).join('')}
+     </div>
+   </div>`;
+ });
+
+ document.getElementById('betHistory').innerHTML = html;
+}
+function _matchDateKey(m){
+ // Prefer ISO startTime (YYYY-MM-DD), else parse fmtTime "DD-MM-YYYY HH:MM".
+ if(m&&m.startTime&&/^\d{4}-\d{2}-\d{2}/.test(String(m.startTime))) return String(m.startTime).slice(0,10);
+ const mm=String((m&&m.time)||'').match(/(\d{2})-(\d{2})-(\d{4})/);
+ if(mm) return mm[3]+'-'+mm[2]+'-'+mm[1];
+ return '';
+}
+function _daysAgoKey(n){
+ const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-n);
+ const p2=v=>String(v).padStart(2,'0');
+ return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+}
+function pruneOldFinishedMatches(){
+ // Keep finished matches from the last 3 days (today + previous 2 days) by date;
+ // anything older -> auto-delete. Open/unfinished matches are never touched.
+ try{
+   if(!DB||!Array.isArray(DB.matches)) return 0;
+   const cutoff=_daysAgoKey(2); // keep >= today-2 (3 calendar days incl. today)
+   const before=DB.matches.length;
+   DB.matches=DB.matches.filter(m=>{
+     const fin=!!(m&&((m.result||'')!==''||m.finished));
+     if(!fin) return true;
+     const dk=_matchDateKey(m);
+     if(!dk) return false; // finished but no date -> cannot keep for 3 days, drop
+     return dk>=cutoff;
+   });
+   const removed=before-DB.matches.length;
+   // Also trim cached id lists so openMatches() doesn't reference deleted ids.
+   if(Array.isArray(DB._allIds)) DB._allIds=DB._allIds.filter(id=>DB.matches.some(m=>m.id===id));
+   if(Array.isArray(DB._singleIds)) DB._singleIds=DB._singleIds.filter(id=>DB.matches.some(m=>m.id===id));
+   return removed;
+ }catch(e){ return 0; }
+}
+function syncResFilter(v){ const s=document.getElementById('resDateFilter'); if(s)s.value=v||''; renderResults(); }
+function renderResults(){
+ pruneOldFinishedMatches();
+ const finishedAll=DB.matches.filter(m=>m.result||m.finished);
+ _fillDateSelect('resDateFilter', finishedAll.map(m=>({date:_matchDateKey(m)})));
+ const selEl=document.getElementById('resDateFilter');
+ const dv=(selEl&&selEl.value)||'';
+ const finished=dv?finishedAll.filter(m=>_matchDateKey(m)===dv):finishedAll;
+ const sorted=finished.slice().sort((a,b)=>{
+   const ka=_matchDateKey(a), kb=_matchDateKey(b);
+   if(ka!==kb) return kb.localeCompare(ka);
+   return String(b.startTime||'').localeCompare(String(a.startTime||''));
+ });
+ if(!sorted.length){
+   document.getElementById('resultsList').innerHTML='<p class="muted">ပွဲပြီးရလဒ်များ မရှိသေးပါ</p>';
+   return;
+ }
+ const groups={};
+ sorted.forEach(m=>{ const k=_matchDateKey(m)||'ရက်စွဲမသိ'; (groups[k]=groups[k]||[]).push(m); });
+ const todayKey=_daysAgoKey(0);
+ let html='';
+ Object.keys(groups).sort().reverse().forEach(dateKey=>{
+   const isToday=dateKey===todayKey;
+   const label=isToday?('ဒီနေ့ ('+dateKey+')'):dateKey;
+   html+='<div class="historySection"><div class="'+(isToday?'historySectionHeader today':'historySectionHeader')+'">'+label+' • '+groups[dateKey].length+' ပွဲ</div><div style="background:#fff;border:1px solid #EAECF0;border-radius:0 0 10px 10px;padding:8px 0;">';
+   html+=groups[dateKey].map(m=>`<div class="betItem"><b>${teamName(m,'home')} ${m.result||((m.homeScore??0)+'-'+(m.awayScore??0))} ${teamName(m,'away')}</b><br><span class="muted">${m.league} • ${m.time}</span></div>`).join('');
+   html+='</div></div>';
+ });
+ document.getElementById('resultsList').innerHTML=html;
+}
+function walletBetId(w){
+ if(!w||!w.note) return null;
+ const m=String(w.note).match(/#(\d{6,})/);
+ return m?m[1]:null;
+}
+function openBetFromWallet(walletId){
+ const w=(DB.wallet||[]).find(x=>x.id===walletId);
+ const bid=w?walletBetId(w):null;
+ if(!bid) return;
+ const b=(DB.bets||[]).find(x=>String(x.id)===String(bid));
+ if(b){ settleBet(b); saveDB(); openBetDetail(Number(b.id)); }
+}
+function renderWallet(){
+ const c=curUser(); const allW=DB.wallet.filter(w=>w.user===c.username);
+ _fillDateSelect('walDateFilter', allW);
+ const _wf=(document.getElementById('walDateFilter')||{}).value||'';
+ const list=_wf?allW.filter(w=>_dateKeyOf(w)===_wf):allW;
+ document.getElementById('walletList').innerHTML=list.length?list.map(w=>{
+   const bid=walletBetId(w);
+   const clickable=bid?` onclick="openBetFromWallet(${w.id})" style="cursor:pointer" title="ပြေစာကြည့်ရန် နှိပ်ပါ"`:'';
+   const hint=bid?' <span class="muted">• ပြေစာကြည့်ရန် နှိပ်ပါ</span>':'';
+   return `<div class="betItem"${clickable}><b>${w.amount>0?'+':''}${fmt(w.amount)} Ks</b> • ${w.note}${hint}<br><span class="muted">${w.date}</span></div>`;
+ }).join(''):'<p class="muted">မှတ်တမ်းမရှိသေးပါ</p>';
+ renderKPIs();
+}
+function requestCredit(){
+ const amt=parseInt(document.getElementById('reqAmt').value), note=document.getElementById('reqNote').value;
+ DB.requests.unshift({user:curUser().username,amount:amt,note,date:nowStr(),status:'pending'}); saveDB();
+ document.getElementById('walletMsg').innerHTML='<div class="success">တောင်းဆိုမှု ပို့ပြီးပါပြီ</div>';
+}
+
+function renderOddsGuide(){
+ const el=document.getElementById('oddsContent'); if(!el) return;
+ const parts = ODDS_GUIDE.my;
+ el.innerHTML = '<div style="text-align:center;line-height:1.9;font-size:15px">' +
+   parts.map((sec,idx)=> (idx? '<hr style="border:0;border-top:3px solid #111827;margin:18px 0">':'') +
+     '<div style="color:#D92D20;font-weight:900;font-size:22px;margin-bottom:8px">'+sec.h+'</div>' +
+     sec.lines.join('<br>')).join('') + '</div>';
+}
+function renderAll(){buildLeagueOptions(); if(mode==='mix') renderMix(); else renderSingle(); renderKPIs();}
+
+// ============ Match Detail View (Image 2 style) ============
+let detailMatchId=null;
+
+function openDetail(matchId){
+ const m=DB.matches.find(x=>x.id===matchId); if(!m) return;
+ detailMatchId=matchId;
+ const isSingleMode=(mode==='single');
+ const cPrice = isSingleMode&&m._singlePrice!==undefined ? m._singlePrice : m.price;
+ const cOdds  = isSingleMode&&m._singleOdds!==undefined  ? m._singleOdds  : m.odds;
+ const cGt    = isSingleMode&&m._singleGoalTotal!==undefined ? m._singleGoalTotal : m.goalTotal;
+ const cGtP   = isSingleMode&&m._singleGoalTotalPrice!==undefined ? m._singleGoalTotalPrice : m.goalTotalPrice;
+ const cBig   = isSingleMode&&m._singleBig!==undefined ? m._singleBig : m.big;
+ const homeName=teamName(m,'home');
+ const awayName=teamName(m,'away');
+ const homeUpper=m.homeUpper;
+ const fmt=(o,pr)=>(((o===0||o===undefined||o===null)?'= ':o+' ')+fmtPrice(pr));
+ const hBadge = homeUpper ? `<span class="detailTeamOdds">${fmt(cOdds,cPrice)}</span>` : '';
+ const aBadge = homeUpper ? '' : `<span class="detailTeamOdds">${fmt(cOdds,cPrice)}</span>`;
+ const ouBadge = cGt+' '+fmtPrice(cGtP);
+ const selAny=(mode==='single'&&singleSel&&singleSel.matchId===m.id)?singleSel:(selections[m.id]||null);
+ const isSelHome = selAny&&selAny.type==='home';
+ const isSelAway = selAny&&selAny.type==='away';
+ const isSelOver = selAny&&selAny.type==='over';
+ const isSelUnder = selAny&&selAny.type==='under';
+ document.getElementById('detailTitle').textContent = m.league + (cBig?' ပွဲကြီး':'');
+ document.getElementById('detailCard').innerHTML = `
+  <div class="detailCard${cBig?' bigMatch':''}" style="padding:0;box-shadow:none;border:0;background:transparent">
+  <div class="detailTime">${m.time}</div>
+  <div class="detailTeams">
+   <div class="detailTeam"><span class="detailTeamName">${homeName}</span>${hBadge}</div>
+   <span class="detailScore">0 0</span><span class="detailVs">Vs</span>
+   <div class="detailTeam"><span class="detailTeamName">${awayName}</span>${aBadge}</div>
+  </div>
+  <div class="detailSectionLabel">ဘော်ဒီ (အသင်းရွေးရန်)</div>
+  <div class="detailBetRow">
+   <button class="detailTeamBtn${isSelHome?' sel':''}" onclick="detailPick('home')">${homeName}${hBadge?`<span class="betOdds">${fmt(cOdds,cPrice)}</span>`:''}</button>
+   <button class="detailTeamBtn${isSelAway?' sel':''}" onclick="detailPick('away')">${awayName}${aBadge?`<span class="betOdds">${fmt(cOdds,cPrice)}</span>`:''}</button>
+  </div>
+  <div class="detailSectionLabel">ဂိုးပေါ် / ဂိုးအောက်</div>
+  <div class="detailBetRow">
+   <button class="detailBetBtn oddsBadge${isSelOver?' sel':''}" onclick="detailPick('over')"><span class="betLabel">Over</span><span class="betOdds">${ouBadge}</span></button>
+   <button class="detailBetBtn oddsBadge${isSelUnder?' sel':''}" onclick="detailPick('under')"><span class="betLabel">Under</span><span class="betOdds">${ouBadge}</span></button>
+  </div>
+  </div>
+ `;
+ document.getElementById('detailCard').className = 'detailCard'+(cBig?' bigMatch':'');
+ document.getElementById('detailCard').style.padding='';
+ go('detail');
+}
+function closeDetail(){
+ detailMatchId=null;
+ go(mode==='mix'?'mix':'single');
+}
+function detailPick(type){
+ if(!detailMatchId) return;
+ const m=DB.matches.find(x=>x.id===detailMatchId); if(!m||isStarted(m)) return;
+ pick(detailMatchId,type);
+ const isSingleMode=(mode==='single');
+ const cPrice = isSingleMode&&m._singlePrice!==undefined ? m._singlePrice : m.price;
+ const cOdds  = isSingleMode&&m._singleOdds!==undefined  ? m._singleOdds  : m.odds;
+ const cGt    = isSingleMode&&m._singleGoalTotal!==undefined ? m._singleGoalTotal : m.goalTotal;
+ const cGtP   = isSingleMode&&m._singleGoalTotalPrice!==undefined ? m._singleGoalTotalPrice : m.goalTotalPrice;
+ const cBig   = isSingleMode&&m._singleBig!==undefined ? m._singleBig : m.big;
+ const homeName=teamName(m,'home');
+ const awayName=teamName(m,'away');
+ const homeUpper=m.homeUpper;
+ const fmt=(o,pr)=>(((o===0||o===undefined||o===null)?'= ':o+' ')+fmtPrice(pr));
+ const hBadge = homeUpper ? `<span class="detailTeamOdds">${fmt(cOdds,cPrice)}</span>` : '';
+ const aBadge = homeUpper ? '' : `<span class="detailTeamOdds">${fmt(cOdds,cPrice)}</span>`;
+ const ouBadge = cGt+' '+fmtPrice(cGtP);
+ const selAny=(mode==='single'&&singleSel&&singleSel.matchId===m.id)?singleSel:(selections[m.id]||null);
+ const isSelHome = selAny&&selAny.type==='home';
+ const isSelAway = selAny&&selAny.type==='away';
+ const isSelOver = selAny&&selAny.type==='over';
+ const isSelUnder = selAny&&selAny.type==='under';
+ document.getElementById('detailCard').innerHTML = `
+  <div class="detailCard${cBig?' bigMatch':''}" style="padding:0;box-shadow:none;border:0;background:transparent">
+  <div class="detailTime">${m.time}</div>
+  <div class="detailTeams">
+   <div class="detailTeam"><span class="detailTeamName">${homeName}</span>${hBadge}</div>
+   <span class="detailScore">0 0</span><span class="detailVs">Vs</span>
+   <div class="detailTeam"><span class="detailTeamName">${awayName}</span>${aBadge}</div>
+  </div>
+  <div class="detailSectionLabel">ဘော်ဒီ (အသင်းရွေးရန်)</div>
+  <div class="detailBetRow">
+   <button class="detailTeamBtn${isSelHome?' sel':''}" onclick="detailPick('home')">${homeName}${hBadge?`<span class="betOdds">${fmt(cOdds,cPrice)}</span>`:''}</button>
+   <button class="detailTeamBtn${isSelAway?' sel':''}" onclick="detailPick('away')">${awayName}${aBadge?`<span class="betOdds">${fmt(cOdds,cPrice)}</span>`:''}</button>
+  </div>
+  <div class="detailSectionLabel">ဂိုးပေါ် / ဂိုးအောက်</div>
+  <div class="detailBetRow">
+   <button class="detailBetBtn oddsBadge${isSelOver?' sel':''}" onclick="detailPick('over')"><span class="betLabel">Over</span><span class="betOdds">${ouBadge}</span></button>
+   <button class="detailBetBtn oddsBadge${isSelUnder?' sel':''}" onclick="detailPick('under')"><span class="betLabel">Under</span><span class="betOdds">${ouBadge}</span></button>
+  </div>
+  </div>
+ `;
+ document.getElementById('detailCard').className = 'detailCard'+(cBig?' bigMatch':'');
+ document.getElementById('detailCard').style.padding='';
+ renderKPIs();
+ updateSlip();
+}
+let _syncBusy=false, _syncFailCount=0;
+async function sync555(first){
+ if(_syncBusy) return;
+ _syncBusy=true;
+ try{
+   let d=null;
+   try{
+     let r=await fetch('/api555?ts='+Date.now(),{cache:'no-store'});
+     if(r&&r.ok){ d=await r.json(); }
+   }catch(e){}
+   const hasAll = d && d.all && Array.isArray(d.all.matches) && d.all.matches.length>0;
+   const hasSingle = d && d.singlebet && Array.isArray(d.singlebet.matches) && d.singlebet.matches.length>0;
+   if(!hasAll && !hasSingle){
+     try{
+       const rA=await fetch('https://api.555mix.com/api/collections/last/all',{cache:'no-store'});
+       const rS=await fetch('https://api.555mix.com/api/collections/last/singlebet',{cache:'no-store'}).catch(e=>null);
+       if(rA.ok && rS && rS.ok){ d={all:await rA.json(), singlebet:await rS.json()}; }
+       else if(rA.ok){ const dd=await rA.json(); d={all:dd,singlebet:dd}; }
+     }catch(e){}
+   }
+   const allMs=(d&&d.all&&Array.isArray(d.all.matches))?d.all.matches:[];
+   const singleMs=(d&&d.singlebet&&Array.isArray(d.singlebet.matches)&&d.singlebet.matches.length)?d.singlebet.matches:allMs;
+   const _liveOnly=(d&&d.livedata&&Array.isArray(d.livedata.matches)&&d.livedata.matches.length>0);
+   if(!allMs.length && !singleMs.length && !_liveOnly){ throw new Error('empty'); }
+   _syncFailCount=0;
+   if(allMs.length) DB._allIds=allMs.map(x=>x.id);
+   if(singleMs.length) DB._singleIds=singleMs.map(x=>x.id);
+   const byId={}; DB.matches.forEach(m=>byId[m.id]=m);
+   const seen=new Set();
+   allMs.forEach(sm=>{
+     seen.add(sm.id);
+     const keyH=sm.id+'home', keyO=sm.id+'over';
+     lastPrices[keyH]=sm.price; lastPrices[keyO]=sm.goalTotalPrice;
+     const ex=byId[sm.id];
+     const mapped={id:sm.id,league:(sm.league||{}).name||'',home:sm.home.engName,homeMy:sm.home.name,away:sm.away.engName,awayMy:sm.away.name,time:fmtTime(sm.startTime),startTime:sm.startTime,odds:sm.odds,price:sm.price,homeUpper:sm.homeUpper,goalTotal:sm.goalTotal,goalTotalPrice:sm.goalTotalPrice,bodyGap:(sm.bodyGap||0),goalsGap:(sm.goalsGap||0),highTax:sm.highTax,big:!sm.highTax,singleBet:!!sm.singleBet,status:sm.active?'open':'closed',result:sm.finished?((sm.homeScore||0)+'-'+(sm.awayScore||0)):'',homeScore:sm.homeScore,awayScore:sm.awayScore,finished:sm.finished};
+     if(ex){ const keepFin=ex.finished||!!ex.result; const keepRes=ex.result, keepHS=ex.homeScore, keepAS=ex.awayScore; Object.assign(ex,mapped); ex._singlePrice=ex._singlePrice; ex._singleGoalTotalPrice=ex._singleGoalTotalPrice; ex._singleOdds=ex._singleOdds; ex._singleGoalTotal=ex._singleGoalTotal; ex._singleHighTax=ex._singleHighTax; ex._singleBig=ex._singleBig; if(keepFin){ ex.result=keepRes||mapped.result; ex.homeScore=keepHS; ex.awayScore=keepAS; ex.finished=true; ex.status='closed'; } }
+     else DB.matches.push(mapped);
+   });
+   singleMs.forEach(sm=>{
+     const ex=byId[sm.id]||DB.matches.find(m=>m.id===sm.id);
+     if(ex){ ex._singlePrice=sm.price-(sm.bodyGap||0); ex._singleGoalTotalPrice=sm.goalTotalPrice-(sm.goalsGap||0); ex._singleOdds=sm.odds; ex._singleGoalTotal=sm.goalTotal; ex._singleBodyGap=(sm.bodyGap||0); ex._singleGoalsGap=(sm.goalsGap||0); ex._singleHighTax=sm.highTax; ex._singleBig=!sm.highTax; }
+   });
+   // Option A: merge authenticated livedata results (finished scores) into matches
+   try{
+     const liveMs=(d&&d.livedata&&Array.isArray(d.livedata.matches))?d.livedata.matches:[];
+     liveMs.forEach(sm=>{
+       let ex=byId[sm.id]||DB.matches.find(m=>m.id===sm.id);
+       const fin=!!sm.finished;
+       const resStr=fin?((sm.homeScore||0)+'-'+(sm.awayScore||0)):'';
+       if(!ex){
+         ex={id:sm.id,league:(sm.league||{}).name||'',home:sm.home?sm.home.engName:'',homeMy:sm.home?sm.home.name:'',away:sm.away?sm.away.engName:'',awayMy:sm.away?sm.away.name:'',time:fmtTime(sm.startTime),startTime:sm.startTime,odds:sm.odds,price:sm.price,homeUpper:sm.homeUpper,goalTotal:sm.goalTotal,goalTotalPrice:sm.goalTotalPrice,bodyGap:(sm.bodyGap||0),goalsGap:(sm.goalsGap||0),highTax:sm.highTax,big:!sm.highTax,singleBet:!!sm.singleBet,status:'closed',result:resStr,homeScore:sm.homeScore,awayScore:sm.awayScore,finished:fin};
+         DB.matches.push(ex); byId[sm.id]=ex;
+       } else {
+         if(fin){ ex.homeScore=sm.homeScore; ex.awayScore=sm.awayScore; ex.finished=true; ex.result=resStr; ex.status='closed'; }
+         else if(!ex.finished&&!ex.result){ ex.homeScore=sm.homeScore; ex.awayScore=sm.awayScore; ex.finished=false; }
+       }
+     });
+   }catch(e){}
+   pruneOldFinishedMatches(); pruneSelections(); settleAllPending(); saveDB(); buildLeagueOptions();
+   if(mode==='mix') renderMix(); else renderSingle();
+   const tt=new Date().toLocaleTimeString('my-MM',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+   const b=document.getElementById('apiBadge'); if(b) b.textContent='● LIVE '+tt;
+   const sp=document.getElementById('syncPill'); if(sp) sp.textContent='● '+tt;
+ }catch(e){
+   _syncFailCount++;
+   const b=document.getElementById('apiBadge'); if(b&&!DB.matches.length) b.textContent='● DEMO';
+ }finally{
+   _syncBusy=false;
+ }
+}
+function fmtTime(iso){
+ try{const d=new Date(iso); const p=n=>String(n).padStart(2,'0'); return `${p(d.getDate())}-${p(d.getMonth()+1)}-${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}catch(e){return iso||''}
+}
+
+function showToast(msg){
+ const el=document.getElementById('toast'); if(!el) return;
+ el.textContent=msg; el.classList.add('show');
+ clearTimeout(window._toastTimer);
+ window._toastTimer=setTimeout(()=>el.classList.remove('show'), 2200);
+}
+function refreshManual(){sync555(false).then(()=>showToast(lang==='my'?'ဆာဗာအပ်ဒိတ်လုပ်ပြီးပါပြီ':'Server updated'));}
+let apiTimer=null;
+function startApi(){
+ if(apiTimer) return;
+ const tick=()=>{ if(!document.hidden){ sync555(false); } };
+ apiTimer=setInterval(tick,6000);
+ document.addEventListener('visibilitychange',()=>{ if(!document.hidden) sync555(false); });
+}
+try{ setupPickDelegation(); }catch(e){}
+trapInitialHistory();
+</script><div class="toast" id="toast"></div>
+<div class="modalOverlay" id="successOverlay"><div class="successCard"><div class="check">✓</div><div class="sTitle">Success</div><div class="sMsg">လောင်းခြင်း အောင်မြင်ပါသည်။</div><div class="sSub" id="successSub"></div><button type="button" class="sOk" onclick="closeSuccess()">ပိတ်မည်</button></div></div>
+</body></html>
