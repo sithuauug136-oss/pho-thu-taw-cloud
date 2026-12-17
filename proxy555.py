@@ -194,6 +194,10 @@ def _auth_username(self):
     return None
 
 class H(SimpleHTTPRequestHandler):
+    def guess_type(self, path):
+        if path.split('?')[0].endswith('manifest.json'):
+            return 'application/manifest+json'
+        return super().guess_type(path)
     def end_headers(self):
         self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
         self.send_header("Pragma", "no-cache")

@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="my"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#E11D2E"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ဖိုးသူတော်">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <title>Pho Thu Taw</title>
 <style>
 :root{--red:#E11D2E;--red-d:#B80F22;--glass:rgba(255,255,255,.82);--ink:#101828;--mut:#667085;--line:rgba(16,24,40,.08);--green:#12B76A;--orange:#F79009;--amber:#FDB022;--bg:#F2F3F7;--card:#fff;--r:20px}
@@ -504,6 +510,13 @@ const ODDS_GUIDE = {
 };
 </script>
 <script src="shared.js?v=final"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
+</script>
 <script>
 let mode='mix';
 let selections={};
