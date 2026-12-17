@@ -396,7 +396,11 @@ input,select{font-weight:600}
 <div class="loginSlogan" data-i18n="slogan">စိတ်ချရွှင်ပျော် ဖိုးသူတော်</div>
 </div>
 <label>User Name</label><input id="loginUser" placeholder="User Name" autocomplete="username" class="gameInput">
-<label>Password</label><input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" class="gameInput">
+<label>Password</label>
+<div style="position:relative">
+<input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" class="gameInput" style="padding-right:46px">
+<button type="button" class="pwEye" onclick="var i=document.getElementById('loginPass');var b=this;if(i.type==='password'){i.type='text';b.textContent='🙈';}else{i.type='password';b.textContent='👁';}" aria-label="show password">👁</button>
+</div>
 <div id="loginMsg" style="margin-top:10px"></div>
 <button class="btnGame" onclick="doLogin()" data-i18n="login">ဝင်မည်</button>
 <label style="display:flex;align-items:center;gap:8px;margin:10px 2px 0;font-weight:800;font-size:14px"><input type="checkbox" id="rememberLogin" checked style="width:18px;height:18px;accent-color:#E11D2E"> Remember me</label>
@@ -440,7 +444,7 @@ input,select{font-weight:600}
 </section>
 
 <section id="view-history" class="hidden"><h2 data-i18n="activeBets">လောင်းထားသောပွဲစဉ်များ</h2><div class="card" style="padding:10px 12px;margin-bottom:12px"><label style="margin-top:0">နေ့ရက်</label><select id="histDateFilter" onchange="renderHistory()"><option value="">အားလုံး</option></select><input type="date" id="histDateInput" onchange="syncHistFilter(this.value)" style="margin-top:8px;width:100%"></div><div id="betHistory"></div></section>
-<section id="view-results" class="hidden"><h2 data-i18n="results">ပွဲပြီးရလဒ်များ</h2><div class="card" style="padding:10px 12px;margin-bottom:12px"><label style="margin-top:0">နေ့ရက်</label><select id="resDateFilter" onchange="renderResults()"><option value="">အားလုံး (၃ ရက်)</option></select><input type="date" id="resDateInput" onchange="syncResFilter(this.value)" style="margin-top:8px;width:100%"></div><div id="resultsList"></div></section>
+<section id="view-results" class="hidden"><h2 data-i18n="results">ပွဲပြီးရလဒ်များ</h2><div class="card" style="padding:10px 12px;margin-bottom:12px"><label style="margin-top:0">နေ့ရက်</label><select id="resDateFilter" onchange="renderResults()"><option value="">အားလုံး (၂ ရက်)</option></select><input type="date" id="resDateInput" onchange="syncResFilter(this.value)" style="margin-top:8px;width:100%"></div><div id="resultsList"></div></section>
 <section id="view-wallet" class="hidden">
 <div class="card"><h2 data-i18n="wallet">ငွေစာရင်း</h2><div style="margin:8px 0 10px"><label style="margin-top:0">နေ့ရက်</label><select id="walDateFilter" onchange="renderWallet()"><option value="">အားလုံး</option></select><input type="date" id="walDateInput" onchange="syncWalFilter(this.value)" style="margin-top:8px;width:100%"></div><div id="walletList"></div></div>
 </section>
@@ -1929,11 +1933,11 @@ function _daysAgoKey(n){
  return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
 }
 function pruneOldFinishedMatches(){
- // Keep finished matches from the last 3 days (today + previous 2 days) by date;
+ // Keep finished matches from the last 2 days (today + previous 1 day) by date;
  // anything older -> auto-delete. Open/unfinished matches are never touched.
  try{
    if(!DB||!Array.isArray(DB.matches)) return 0;
-   const cutoff=_daysAgoKey(2); // keep >= today-2 (3 calendar days incl. today)
+   const cutoff=_daysAgoKey(1); // keep >= today-1 (2 calendar days incl. today)
    const before=DB.matches.length;
    DB.matches=DB.matches.filter(m=>{
      const fin=!!(m&&((m.result||'')!==''||m.finished));
@@ -2212,4 +2216,64 @@ try{ setupPickDelegation(); }catch(e){}
 trapInitialHistory();
 </script><div class="toast" id="toast"></div>
 <div class="modalOverlay" id="successOverlay"><div class="successCard"><div class="check">✓</div><div class="sTitle">Success</div><div class="sMsg">လောင်းခြင်း အောင်မြင်ပါသည်။</div><div class="sSub" id="successSub"></div><button type="button" class="sOk" onclick="closeSuccess()">ပိတ်မည်</button></div></div>
+<style>
+/* password eye toggle */
+.pwEye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;font-size:18px;padding:6px;cursor:pointer;line-height:1}
+
+/* wallet / history polish */
+.betItem{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;background:rgba(255,255,255,.9);font-size:13.5px;line-height:1.6;box-shadow:0 2px 10px rgba(16,24,40,.04)}
+.betItem b{font-variant-numeric:tabular-nums}
+.historySectionHeader{border-radius:12px}
+
+/* ============ DEEP DARK MODE ============ */
+html.dark{--bg:#05070A;--card:#0B111C;--ink:#E6E9EF;--mut:#9AA4B2;--line:rgba(255,255,255,.09);--glass:rgba(11,17,28,.85)}
+html.dark body{background-color:#05070A;background-image:linear-gradient(rgba(5,7,10,.93),rgba(5,7,10,.96)),url('bagan1.jpg')}
+html.dark .card,html.dark .tile,html.dark .detailCard,html.dark .loginCardGame,html.dark .betItem{background:#0B111C;border-color:rgba(255,255,255,.09);color:#E6E9EF;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+html.dark .glass{background:rgba(11,17,28,.85);border-color:rgba(255,255,255,.09)}
+html.dark input,html.dark select,html.dark textarea{background:#0E1522;color:#E6E9EF;border-color:rgba(255,255,255,.14)}
+html.dark .muted{color:#9AA4B2}
+html.dark .balance{background:linear-gradient(180deg,#0B111C,#0E1522);border-color:rgba(225,29,46,.4)}
+html.dark .btn2{background:#0E1522;color:#FF9A9A;border-color:rgba(225,29,46,.4)}
+html.dark .leagueHead{background:#1D2939;color:#D0D5DD}
+html.dark .detailClose{background:#1D2939;color:#E6E9EF}
+html.dark .detailSectionLabel{color:#D0D5DD}
+html.dark .notice{background:#221A05;border-color:#5D4A12;color:#FDB022}
+html.dark .success{background:#06281A;border-color:rgba(18,183,106,.4);color:#6CE9A6}
+html.dark .error{background:#2A0B0B;border-color:rgba(180,35,24,.4);color:#FEA5A5}
+html.dark .pill{background:#06281A;color:#6CE9A6}
+html.dark .pill.amber{background:#221A05;color:#FDB022}
+html.dark .pill.red{background:#2A0B0B;color:#FEA5A5}
+html.dark .pill.gray{background:#1D2939;color:#D0D5DD}
+html.dark .bottomInner input{background:#0E1522;color:#E6E9EF;border-color:rgba(225,29,46,.4)}
+html.dark .drawerPanel,html.dark #drawer,html.dark .drawer{background:#0B111C;color:#E6E9EF}
+</style>
+<script>
+(function(){
+  var KEY='ptt_dark';
+  function apply(d){
+    document.documentElement.classList.toggle('dark', d);
+    var b=document.getElementById('darkToggle');
+    if(b) b.textContent = d ? '☀️' : '🌙';
+  }
+  var saved = localStorage.getItem(KEY)==='1';
+  apply(saved);
+  window.toggleDark=function(){
+    var d=!document.documentElement.classList.contains('dark');
+    try{ localStorage.setItem(KEY, d?'1':'0'); }catch(e){}
+    apply(d);
+  };
+  function addBtn(){
+    var row=document.querySelector('#appTop .toprow');
+    if(!row || document.getElementById('darkToggle')) return;
+    var b=document.createElement('button');
+    b.id='darkToggle'; b.className='iconBtn'; b.style.marginLeft='auto';
+    b.setAttribute('aria-label','dark mode');
+    b.onclick=window.toggleDark;
+    b.textContent = saved ? '☀️' : '🌙';
+    row.appendChild(b);
+  }
+  if(document.readyState!=='loading') addBtn();
+  else document.addEventListener('DOMContentLoaded', addBtn);
+})();
+</script>
 </body></html>
