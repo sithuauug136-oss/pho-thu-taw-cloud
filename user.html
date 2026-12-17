@@ -23,6 +23,8 @@ button{font:inherit;cursor:pointer}input,select{font:inherit}
 .brandStack{display:flex;flex-direction:column;line-height:1.15;min-width:0}
 .brandStack h1{margin:0;font-size:16px;white-space:nowrap;line-height:1.1}
 .brandStack .tag{font-size:11px;font-weight:700;color:#FFE1E4;white-space:nowrap;margin-top:2px}
+.syncStatus{margin-left:auto;font-size:16px;display:flex;align-items:center;justify-content:center;min-width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);transition:all .3s}
+.syncStatus.synced{background:rgba(18,183,106,.25);color:#12B76A}
 .brandLine h1{margin:0;font-size:20px;white-space:nowrap}
 .brandLine .tag{font-size:13px;font-weight:700;color:#FFE1E4;white-space:nowrap}
 .brand .tag{font-size:12.5px;font-weight:700;color:#FFE1E4;margin-top:2px}
@@ -386,6 +388,7 @@ input,select{font-weight:600}
 <button class="iconBtn" onclick="toggleDrawer(true)" aria-label="menu">☰</button>
 <img class="logoBig" src="logo.jpg" alt="">
 <div class="brandStack"><h1>Pho Thu Taw</h1><div class="tag" data-i18n="slogan">စိတ်ချရွှင်ပျော် ဖိုးသူတော်</div></div>
+<span id="syncStatus" class="syncStatus" title="Sync status">☁️</span>
 </div></div>
 <div class="wrap">
 <div id="loginView" class="loginWrap"><div class="loginCardGame">
@@ -577,10 +580,42 @@ async function doLogin(){
      if(!r.ok) return false;
      const me=await r.json();
      if(!me||me.username!==u) return false;
-     DB.bets=(DB.bets||[]).filter(b=>b.user!==u).concat(me.bets||[]);
-     DB.wallet=(DB.wallet||[]).filter(w=>w.user!==u).concat(me.wallet||[]);
-     const lu=DB.users.find(x=>x.username===u);
-     if(lu){ lu.credit=me.credit; }
+     
+     // Smart merge: only use server data if it looks newer/richer than local
+     // Server data is fresh if it has bets/wallet entries AND local has none/fewer,
+     // OR if server data timestamp is newer than local last sync
+     const localBets = (DB.bets||[]).filter(b=>b.user===u).length;
+     const localWallet = (DB.wallet||[]).filter(w=>w.user===u).length;
+     const serverBets = (me.bets||[]).length;
+     const serverWallet = (me.wallet||[]).length;
+     
+     // If server has MORE data than local, use server (first login on new device)
+     // If local has data and server is empty/less, KEEP LOCAL (server restarted)
+     const serverHasData = serverBets > 0 || serverWallet > 0;
+     const localHasData = localBets > 0 || localWallet > 0;
+     
+     if (serverHasData && (!localHasData || serverBets > localBets || serverWallet > localWallet)) {
+       // Server is richer → merge server into local (new device sync)
+       DB.bets=(DB.bets||[]).filter(b=>b.user!==u).concat(me.bets||[]);
+       DB.wallet=(DB.wallet||[]).filter(w=>w.user!==u).concat(me.wallet||[]);
+       const lu=DB.users.find(x=>x.username===u);
+       if(lu){ lu.credit=me.credit; }
+     } else if (localHasData && !serverHasData) {
+       // Server empty (restarted) but local has data → PUSH LOCAL TO SERVER
+       await pushMyData();
+       // Keep local credit if server credit is 0/default
+       if (me.credit > 0) {
+         const lu=DB.users.find(x=>x.username===u);
+         if(lu){ lu.credit=me.credit; }
+       }
+     } else {
+       // Both have data, server not richer → keep local, push to server
+       await pushMyData();
+       if (me.credit > 0) {
+         const lu=DB.users.find(x=>x.username===u);
+         if(lu){ lu.credit=me.credit; }
+       }
+     }
      saveDB();
      return true;
    }catch(e){ return false; }
@@ -606,6 +641,8 @@ async function doLogin(){
    user=lu;
  }
  if(user.role!=='user'){msg.innerHTML='<div class="error">'+(lang==='my'?'User အကောင့်ဖြင့်သာ ဝင်နိုင်ပါသည်။':'User account only. Use <a href="agent.html">Agent Web</a>.')+'</div>';return;}
+ // Restore from localStorage backup if server was restarted
+ restoreUserBackup(u);
  setSession({username:u,role:'user'});
  try{
    const _rem=document.getElementById('rememberLogin');
@@ -620,7 +657,14 @@ function pushMyData(){
    const tk=window._pttToken||localStorage.getItem('ptt_token');
    const cu=curUser(); if(!tk||!cu) return;
    const payload={credit:cu.credit,bets:(DB.bets||[]).filter(b=>b.user===cu.username),wallet:(DB.wallet||[]).filter(w=>w.user===cu.username)};
-   fetch('/api/push',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify(payload)}).catch(()=>{});
+   fetch('/api/push',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify(payload)})
+     .then(r=>r.json().catch(()=>null))
+     .then(d=>{
+       if(d && d.ok){
+         localStorage.setItem('ptt_last_sync_'+cu.username, Date.now().toString());
+       }
+     })
+     .catch(()=>{});
  }catch(e){}
 }
 
@@ -2187,6 +2231,7 @@ async function sync555(first){
    const tt=new Date().toLocaleTimeString('my-MM',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
    const b=document.getElementById('apiBadge'); if(b) b.textContent='● LIVE '+tt;
    const sp=document.getElementById('syncPill'); if(sp) sp.textContent='● '+tt;
+   const ss=document.getElementById('syncStatus'); if(ss){ ss.textContent='☁️✅'; ss.title='Synced: '+tt; ss.className='syncStatus synced'; }
  }catch(e){
    _syncFailCount++;
    const b=document.getElementById('apiBadge'); if(b&&!DB.matches.length) b.textContent='● DEMO';

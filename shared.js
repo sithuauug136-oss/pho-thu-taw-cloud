@@ -30,7 +30,50 @@ let DB=loadDB();
    localStorage.setItem(DB_KEY,JSON.stringify(DB));
  }
 }catch(e){} })();
-function saveDB(){localStorage.setItem(DB_KEY,JSON.stringify(DB));}
+function saveDB(){
+  localStorage.setItem(DB_KEY,JSON.stringify(DB));
+  // Also backup critical user data per-user for recovery
+  try{
+    const session = getSession();
+    if(session && session.username){
+      const u = session.username;
+      const userBets = (DB.bets||[]).filter(b=>b.user===u);
+      const userWallet = (DB.wallet||[]).filter(w=>w.user===u);
+      const userInfo = DB.users.find(x=>x.username===u);
+      const backup = {
+        username: u,
+        credit: userInfo ? userInfo.credit : 0,
+        bets: userBets,
+        wallet: userWallet,
+        updated: Date.now()
+      };
+      localStorage.setItem('ptt_user_backup_'+u, JSON.stringify(backup));
+    }
+  }catch(e){}
+}
+function restoreUserBackup(u){
+  try{
+    const key = 'ptt_user_backup_'+u;
+    const data = JSON.parse(localStorage.getItem(key)||'null');
+    if(data && data.username === u){
+      // Only restore if backup is newer than current local data
+      const localBets = (DB.bets||[]).filter(b=>b.user===u).length;
+      const localWallet = (DB.wallet||[]).filter(w=>w.user===u).length;
+      const backupBets = (data.bets||[]).length;
+      const backupWallet = (data.wallet||[]).length;
+      if(backupBets > localBets || backupWallet > localWallet){
+        // Restore from backup
+        DB.bets = (DB.bets||[]).filter(b=>b.user!==u).concat(data.bets||[]);
+        DB.wallet = (DB.wallet||[]).filter(w=>w.user!==u).concat(data.wallet||[]);
+        const uinfo = DB.users.find(x=>x.username===u);
+        if(uinfo && data.credit > 0) uinfo.credit = data.credit;
+        saveDB();
+        return true;
+      }
+    }
+  }catch(e){}
+  return false;
+}
 function fmt(n){return Number(n||0).toLocaleString()}
 function getSession(){return JSON.parse(sessionStorage.getItem('ptt_session')||'null')}
 function setSession(u){sessionStorage.setItem('ptt_session',JSON.stringify(u))}
